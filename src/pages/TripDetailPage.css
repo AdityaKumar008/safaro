@@ -1,0 +1,256 @@
+/* ============================================
+   01. HERO IMAGE
+   ============================================ */
+.trip-detail__hero {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+}
+
+.trip-detail__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trip-detail__hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.35) 100%);
+}
+
+/* ============================================
+   02. BODY / HEADER
+   ============================================ */
+.trip-detail__body {
+  padding: var(--space-7) 0 var(--space-9);
+}
+
+.trip-detail__header {
+  margin-bottom: var(--space-7);
+  max-width: 760px;
+}
+
+.trip-detail__region {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: var(--space-3);
+}
+
+[data-theme="dark"] .trip-detail__region {
+  color: var(--color-accent-light);
+}
+
+.trip-detail__header h1 {
+  font-size: 2.4rem;
+  margin-bottom: var(--space-4);
+}
+
+.trip-detail__meta-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.trip-detail__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.trip-detail__star {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+
+.trip-detail__tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   03. GRID LAYOUT
+   ============================================ */
+.trip-detail__grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* ============================================
+   04. MAIN CONTENT SECTIONS
+   ============================================ */
+.trip-detail__section {
+  margin-bottom: var(--space-7);
+}
+
+.trip-detail__section h2 {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-4);
+}
+
+.trip-detail__section > p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ============================================
+   05. ITINERARY LIST
+   ============================================ */
+.trip-detail__itinerary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.trip-detail__itinerary-item {
+  display: flex;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.trip-detail__itinerary-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.trip-detail__itinerary-day {
+  flex-shrink: 0;
+  width: 76px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-muted);
+  color: var(--color-primary);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.trip-detail__itinerary-item h4 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.trip-detail__itinerary-item p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ============================================
+   06. INCLUSIONS
+   ============================================ */
+.trip-detail__inclusions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.trip-detail__inclusions li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.trip-detail__check {
+  color: var(--color-success);
+  flex-shrink: 0;
+}
+
+/* ============================================
+   07. SIDEBAR
+   ============================================ */
+.trip-detail__sidebar {
+  position: sticky;
+  top: 96px;
+}
+
+.trip-detail__booking-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.trip-detail__price-block {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.trip-detail__price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.trip-detail__price-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.trip-detail__agency-block {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.trip-detail__verified-icon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.trip-detail__sidebar-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  justify-content: center;
+}
+
+/* ============================================
+   08. RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .trip-detail__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trip-detail__sidebar {
+    position: static;
+  }
+
+  .trip-detail__hero {
+    height: 260px;
+  }
+
+  .trip-detail__header h1 {
+    font-size: 1.8rem;
+  }
+
+  .trip-detail__inclusions {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,127 @@
+/* ============================================
+   01. CARD SHELL
+   ============================================ */
+.proposal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+.proposal-card--best {
+  border: 2px solid var(--color-accent);
+  box-shadow: 0 0 0 4px rgba(232, 135, 30, 0.08);
+}
+
+.proposal-card__best-tag {
+  position: absolute;
+  top: -12px;
+  left: var(--space-5);
+}
+
+/* ============================================
+   02. HEADER
+   ============================================ */
+.proposal-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.proposal-card__agency h3 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.proposal-card__verified {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.proposal-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.proposal-card__star {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+
+/* ============================================
+   03. PRICE BLOCK
+   ============================================ */
+.proposal-card__price-block {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.proposal-card__price {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.1;
+}
+
+.proposal-card__price-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ============================================
+   04. SUMMARY
+   ============================================ */
+.proposal-card__summary {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ============================================
+   05. INCLUSIONS
+   ============================================ */
+.proposal-card__inclusions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.proposal-card__inclusions li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.proposal-card__check {
+  color: var(--color-success);
+  flex-shrink: 0;
+}
+
+/* ============================================
+   06. RESPONSE TIME
+   ============================================ */
+.proposal-card__response-time {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: auto;
+}

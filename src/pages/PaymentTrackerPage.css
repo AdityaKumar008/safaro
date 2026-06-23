@@ -1,0 +1,118 @@
+/* ============================================
+   01. PAGE SHELL
+   ============================================ */
+.payment-page {
+  padding: var(--space-7) 0 var(--space-9);
+}
+
+.payment-page__inner {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+/* ============================================
+   02. HEADER
+   ============================================ */
+.payment-page__header {
+  margin-bottom: var(--space-6);
+}
+
+.payment-page__header h1 {
+  font-size: 2rem;
+  margin: var(--space-3) 0 var(--space-3);
+}
+
+.payment-page__meta {
+  display: flex;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.payment-page__meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* ============================================
+   03. CONFIRMED CARD
+   ============================================ */
+.payment-page__confirmed-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  border-color: var(--color-success);
+  background: var(--color-success-bg);
+}
+
+.payment-page__confirmed-icon {
+  color: var(--color-success);
+  flex-shrink: 0;
+}
+
+.payment-page__confirmed-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.payment-page__confirmed-card p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* ============================================
+   04. SIDEBAR
+   ============================================ */
+.payment-page__sidebar {
+  position: sticky;
+  top: 96px;
+}
+
+.payment-page__sidebar h3 {
+  font-size: 1.05rem;
+  margin-bottom: var(--space-3);
+}
+
+.payment-page__your-share {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.1;
+}
+
+.payment-page__share-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: var(--space-5);
+}
+
+.payment-page__agency-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.825rem;
+  color: var(--text-secondary);
+  margin: var(--space-4) 0;
+  padding: var(--space-3);
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+}
+
+/* ============================================
+   05. RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .payment-page__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-page__sidebar {
+    position: static;
+  }
+}

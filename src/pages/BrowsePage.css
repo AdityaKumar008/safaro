@@ -1,0 +1,194 @@
+/* ============================================
+   01. HEADER
+   ============================================ */
+.browse-header {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: var(--space-7) 0 var(--space-6);
+}
+
+.browse-header h1 {
+  font-size: 2.2rem;
+  margin-bottom: var(--space-2);
+}
+
+.browse-header p {
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+  margin-bottom: var(--space-5);
+  max-width: 580px;
+}
+
+/* ============================================
+   02. SEARCH BAR
+   ============================================ */
+.browse-search {
+  position: relative;
+  max-width: 480px;
+}
+
+.browse-search__icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.browse-search__input {
+  width: 100%;
+  padding: 13px 16px 13px 44px;
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-full);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  transition: border-color var(--transition-fast);
+}
+
+.browse-search__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+/* ============================================
+   03. BODY LAYOUT
+   ============================================ */
+.browse-body {
+  padding: var(--space-6) 0 var(--space-9);
+}
+
+/* ============================================
+   04. FILTERS BAR
+   ============================================ */
+.browse-filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.browse-filters__group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.browse-filters__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.browse-filters__pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.browse-filters__pill {
+  padding: 7px 16px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--border-default);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.browse-filters__pill:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.browse-filters__pill--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--text-on-primary);
+}
+
+.browse-filters__sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.85rem;
+}
+
+.browse-filters__sort label {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.browse-filters__sort select {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+}
+
+/* ============================================
+   05. RESULTS
+   ============================================ */
+.browse-results-count {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: var(--space-5);
+}
+
+.browse-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+/* ============================================
+   06. EMPTY STATE
+   ============================================ */
+.browse-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-9) 0;
+  color: var(--text-muted);
+  gap: var(--space-2);
+}
+
+.browse-empty h3 {
+  color: var(--text-primary);
+  margin-top: var(--space-3);
+}
+
+.browse-empty p {
+  margin-bottom: var(--space-3);
+}
+
+/* ============================================
+   07. RESPONSIVE
+   ============================================ */
+@media (max-width: 960px) {
+  .browse-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .browse-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .browse-filters {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

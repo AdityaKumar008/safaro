@@ -1,0 +1,232 @@
+/* ============================================
+   01. PAGE SHELL
+   ============================================ */
+.group-request {
+  padding: var(--space-7) 0 var(--space-9);
+  background: var(--bg-base);
+}
+
+.group-request__inner {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+/* ============================================
+   02. FORM HEADER
+   ============================================ */
+.group-request__header {
+  margin-bottom: var(--space-6);
+}
+
+.group-request__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--bg-muted);
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+}
+
+.group-request__header h1 {
+  font-size: 2rem;
+  margin-bottom: var(--space-2);
+}
+
+.group-request__header p {
+  color: var(--text-secondary);
+}
+
+/* ============================================
+   03. FORM CARD
+   ============================================ */
+.group-request__form {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ============================================
+   04. FORM FIELDS
+   ============================================ */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.form-field label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-field input,
+.form-field textarea {
+  padding: 12px 14px;
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: border-color var(--transition-fast);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.form-field textarea {
+  resize: vertical;
+  font-family: var(--font-body);
+}
+
+/* ============================================
+   05. TRIP STYLE PILLS
+   ============================================ */
+.group-request__style-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.group-request__pill {
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--border-default);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.group-request__pill:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.group-request__pill--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--text-on-primary);
+}
+
+/* ============================================
+   06. SIDEBAR STEPS
+   ============================================ */
+.group-request__sidebar {
+  position: sticky;
+  top: 96px;
+}
+
+.group-request__sidebar h3 {
+  font-size: 1.15rem;
+  margin-bottom: var(--space-4);
+}
+
+.group-request__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.group-request__steps li {
+  display: flex;
+  gap: var(--space-3);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.group-request__step-num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg-muted);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+/* ============================================
+   07. SUCCESS STATE
+   ============================================ */
+.group-request-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-9) 0;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.group-request-success__icon {
+  color: var(--color-success);
+  margin-bottom: var(--space-5);
+}
+
+.group-request-success h1 {
+  font-size: 2rem;
+  margin-bottom: var(--space-3);
+}
+
+.group-request-success p {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-6);
+  line-height: 1.6;
+}
+
+.group-request-success__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* ============================================
+   08. RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .group-request__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .group-request__sidebar {
+    position: static;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .group-request-success__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+}

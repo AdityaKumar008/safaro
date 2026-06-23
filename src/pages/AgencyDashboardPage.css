@@ -1,0 +1,254 @@
+/* ============================================
+   01. PAGE SHELL
+   ============================================ */
+.agency-dash {
+  padding: var(--space-7) 0 var(--space-9);
+}
+
+/* ============================================
+   02. HEADER
+   ============================================ */
+.agency-dash__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.agency-dash__header h1 {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.agency-dash__header p {
+  color: var(--text-secondary);
+}
+
+/* ============================================
+   03. STATS GRID
+   ============================================ */
+.agency-dash__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.agency-dash__stat-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.agency-dash__stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--bg-muted);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.agency-dash__stat-card div:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.agency-dash__stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.agency-dash__stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   04. TABS
+   ============================================ */
+.agency-dash__tabs {
+  display: flex;
+  gap: var(--space-2);
+  border-bottom: 1.5px solid var(--border-subtle);
+  margin-bottom: var(--space-6);
+}
+
+.agency-dash__tab {
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.agency-dash__tab:hover {
+  color: var(--text-primary);
+}
+
+.agency-dash__tab--active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+/* ============================================
+   05. LEAD CARDS
+   ============================================ */
+.agency-dash__leads {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.lead-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.lead-card__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.lead-card__top h3 {
+  font-size: 1.1rem;
+}
+
+.lead-card__meta {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+
+.lead-card__meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.825rem;
+  color: var(--text-secondary);
+}
+
+.lead-card__commitment {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--color-accent-dark);
+  font-weight: 600;
+}
+
+[data-theme="dark"] .lead-card__commitment {
+  color: var(--color-accent-light);
+}
+
+.lead-card__action {
+  flex-shrink: 0;
+}
+
+/* ============================================
+   06. LISTINGS ROWS
+   ============================================ */
+.agency-dash__listings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.listing-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3);
+}
+
+.listing-row__image {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.listing-row__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.listing-row__body h4 {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.listing-row__region {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.listing-row__stats {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.listing-row__stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.listing-row__stat-value {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.listing-row__stat-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   07. RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .agency-dash__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .lead-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lead-card__action {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .agency-dash__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .listing-row {
+    flex-wrap: wrap;
+  }
+}

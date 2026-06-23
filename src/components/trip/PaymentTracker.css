@@ -1,0 +1,170 @@
+/* ============================================
+   01. CONTAINER
+   ============================================ */
+.payment-tracker {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ============================================
+   02. HEADER
+   ============================================ */
+.payment-tracker__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-5);
+}
+
+.payment-tracker__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-primary);
+}
+
+.payment-tracker__title h3 {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+/* ============================================
+   03. AVATAR ROW — signature element
+   ============================================ */
+.payment-tracker__avatars {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-4) 0;
+  margin-bottom: var(--space-4);
+}
+
+.payment-tracker__avatar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.payment-tracker__member-name {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ============================================
+   04. PROGRESS BAR
+   ============================================ */
+.payment-tracker__bar-track {
+  width: 100%;
+  height: 10px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-5);
+}
+
+.payment-tracker__bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-success));
+  border-radius: var(--radius-full);
+  transition: width 500ms ease;
+}
+
+/* ============================================
+   05. STATS ROW
+   ============================================ */
+.payment-tracker__stats {
+  display: flex;
+  gap: var(--space-6);
+  margin-bottom: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.payment-tracker__stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.payment-tracker__stat-value {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.payment-tracker__stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   06. PENDING LIST
+   ============================================ */
+.payment-tracker__pending {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-4);
+}
+
+.payment-tracker__pending h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-warning);
+  margin-bottom: var(--space-3);
+}
+
+.payment-tracker__pending ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.payment-tracker__pending li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+}
+
+.payment-tracker__nudge-btn {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  transition: background-color var(--transition-fast);
+}
+
+.payment-tracker__nudge-btn:hover {
+  background: var(--color-primary);
+  color: var(--text-on-primary);
+  border-color: var(--color-primary);
+}
+
+/* ============================================
+   07. COMPLETE STATE
+   ============================================ */
+.payment-tracker__complete {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+}

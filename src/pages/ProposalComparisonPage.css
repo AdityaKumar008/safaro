@@ -1,0 +1,92 @@
+/* ============================================
+   01. PAGE SHELL
+   ============================================ */
+.proposal-page {
+  padding: var(--space-7) 0 var(--space-9);
+}
+
+/* ============================================
+   02. HEADER
+   ============================================ */
+.proposal-page__header {
+  margin-bottom: var(--space-7);
+}
+
+.proposal-page__header h1 {
+  font-size: 2.1rem;
+  margin-bottom: var(--space-2);
+}
+
+.proposal-page__header > p {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.proposal-page__summary {
+  display: flex;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  padding: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.proposal-page__summary-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ============================================
+   03. GRID
+   ============================================ */
+.proposal-page__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+  margin-bottom: var(--space-7);
+}
+
+/* ============================================
+   04. CONFIRMATION BAR
+   ============================================ */
+.proposal-page__confirm-bar {
+  position: sticky;
+  bottom: var(--space-5);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--color-success);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  flex-wrap: wrap;
+}
+
+.proposal-page__confirm-bar strong {
+  color: var(--color-success);
+}
+
+/* ============================================
+   05. RESPONSIVE
+   ============================================ */
+@media (max-width: 960px) {
+  .proposal-page__grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 600px) {
+  .proposal-page__confirm-bar {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}

@@ -1,0 +1,68 @@
+/* ============================================
+   01. BASE BADGE
+   ============================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.badge--sm {
+  font-size: 0.6875rem;
+  padding: 4px 10px;
+}
+
+.badge--md {
+  font-size: 0.75rem;
+  padding: 6px 13px;
+}
+
+.badge__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ============================================
+   02. VARIANTS
+   ============================================ */
+.badge--neutral {
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+}
+
+.badge--primary {
+  background: rgba(11, 83, 69, 0.1);
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .badge--primary {
+  background: rgba(45, 212, 191, 0.14);
+}
+
+.badge--accent {
+  background: rgba(232, 135, 30, 0.12);
+  color: var(--color-accent-dark);
+}
+
+[data-theme="dark"] .badge--accent {
+  color: var(--color-accent-light);
+}
+
+.badge--success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.badge--warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.badge--danger {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
