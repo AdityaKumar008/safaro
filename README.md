@@ -1,22 +1,24 @@
 # Safaro
 
-Safaro is a group trip coordination platform built for Indian travellers. Plan trips with friends, get competing proposals from verified travel agencies, and split payments individually — no more chasing people on WhatsApp.
+An Indian travel marketplace. Browse curated packages from verified agencies, or post a custom trip request and compare the agencies' bids side by side.
+
+**Live site:** https://adityakumar008.github.io/safaro/
+
+> Static frontend demo: there's no backend, and login, signup, bookings and payments are simulated in the browser.
 
 ## Features
-- Browse curated trip packages
-- Post custom group trip requests
-- Compare agency proposals side by side
-- Track group payments with a live split-payment tracker
-- Agency dashboard to manage listings and leads
-- Light/dark theme toggle
+- Browse and filter trip packages
+- Post a custom trip request and compare agency proposals
+- Group split-payment tracker
+- Agency dashboard
+- Light/dark theme with interactive effects
 
-## Tech Stack
-- React + Vite
-- React Router
+## Tech
+React + Vite, React Router
 
-## Getting Started
-
+## Run locally
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:5173/safaro/
+npm run deploy   # publish to GitHub Pages
 ```

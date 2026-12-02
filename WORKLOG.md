@@ -333,3 +333,17 @@ No packages were added; `package.json` is unchanged in this round.
 - **Console:** no errors.
 - **Cleanup:** the temporary preview config (`.claude/`) and the test build (`dist/`) were deleted afterwards.
 - **Git:** nothing was committed or pushed.
+
+---
+
+## 9. README update (2 Dec 2026)
+- `README.md` was rewritten to be short.
+- It now covers:
+  - what Safaro is;
+  - a note that this is a static demo;
+  - the main features;
+  - the tech;
+  - how to run and deploy.
+- It now links the live GitHub Pages site: https://adityakumar008.github.io/safaro/
+  - The URL comes from the repo remote and the `/safaro/` base path in `vite.config.js`.
+  - The link works once `npm run deploy` has been run.
