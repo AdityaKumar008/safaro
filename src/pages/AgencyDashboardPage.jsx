@@ -2,12 +2,16 @@
 // 01. IMPORTS
 // ============================================
 import { useState } from 'react';
-import Card from '../components/ui/Card';
+import { Link } from 'react-router-dom';
 import Badge from '../components/ui/Badge';
 import Button from '../components/ui/Button';
-import { packages, activeGroupRequest } from '../data/mockData';
+import SmartImage from '../components/ui/SmartImage';
+import { CountUpText } from '../components/ui/CountUp';
+import { packages, liveRequests, activeGroupRequest, groupMembers, demoUsers } from '../data/mockData';
+import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
+import { formatINR } from '../utils/format';
 import {
-  TrendingUpIcon,
   UsersIcon,
   WalletIcon,
   RouteIcon,
@@ -16,158 +20,200 @@ import {
   ClockIcon,
   PlusIcon,
   StarIcon,
+  SendIcon,
+  PencilIcon,
+  GavelIcon,
 } from '../components/icons';
 import './AgencyDashboardPage.css';
 
 // ============================================
-// 02. MOCK STATS + INCOMING LEADS
+// 02. MOCK DASHBOARD DATA
 // ============================================
-const STATS = [
-  { label: 'Active Listings', value: '12', icon: <RouteIcon size={18} /> },
-  { label: 'Pending Leads', value: '7', icon: <UsersIcon size={18} /> },
-  { label: 'This Month Revenue', value: '₹1.8L', icon: <WalletIcon size={18} /> },
-  { label: 'Avg. Rating', value: '4.8', icon: <StarIcon size={18} /> },
-];
+// Stat tiles are derived from the same listings and leads the tabs show,
+// so the numbers on the page always agree with each other.
+function buildStats(listings, leads) {
+  const reviews = listings.reduce((sum, p) => sum + p.reviews, 0);
+  const avgRating = reviews
+    ? listings.reduce((sum, p) => sum + p.rating * p.reviews, 0) / reviews
+    : 0;
+  const bookings = listings.reduce((sum, p) => sum + p.bookings, 0);
+  const openLeads = leads.filter((l) => l.status !== 'accepted').length;
+  const won = leads.length - openLeads;
 
-const INCOMING_LEADS = [
+  return [
+    { label: 'Active listings', value: String(listings.length), icon: <RouteIcon size={18} />, note: `${bookings.toLocaleString('en-IN')} bookings all-time` },
+    { label: 'Open leads', value: String(openLeads), icon: <UsersIcon size={18} />, note: `${won} quote${won === 1 ? '' : 's'} won` },
+    { label: 'Revenue (Nov)', value: '₹1.8L', icon: <WalletIcon size={18} />, note: 'sample · after commission' },
+    { label: 'Avg. rating', value: avgRating.toFixed(1), icon: <StarIcon size={18} />, note: `from ${reviews.toLocaleString('en-IN')} reviews` },
+  ];
+}
+
+const paidSoFar = groupMembers.filter((m) => m.status === 'paid').length;
+
+const LEADS = [
   {
-    id: 'lead-1',
+    id: 'GRP-001',
     destination: activeGroupRequest.destination,
-    groupSize: activeGroupRequest.groupSize,
-    budget: activeGroupRequest.perPersonShare,
+    pax: activeGroupRequest.groupSize,
+    budget: activeGroupRequest.budgetPerPerson,
     dates: activeGroupRequest.dates,
-    paidSoFar: 3,
-    status: 'awaiting_response',
+    bids: 3,
+    note: `${paidSoFar} of ${activeGroupRequest.groupSize} travellers have already paid their share`,
+    status: 'accepted',
   },
-  {
-    id: 'lead-2',
-    destination: 'Kashmir Great Lakes Trek',
-    groupSize: 8,
-    budget: 17500,
-    dates: 'Sep 5 - Sep 11, 2026',
-    paidSoFar: 0,
-    status: 'new',
-  },
-  {
-    id: 'lead-3',
-    destination: 'Valley of Flowers Trek',
-    groupSize: 5,
-    budget: 11800,
-    dates: 'Aug 20 - Aug 25, 2026',
-    paidSoFar: 5,
-    status: 'fully_funded',
-  },
+  ...liveRequests.slice(0, 3).map((r, i) => ({
+    id: r.id,
+    destination: r.destination,
+    pax: r.pax,
+    budget: r.budget,
+    dates: ['May 29 – Jun 4, 2027', 'Jul 17 – Jul 24, 2027', 'Jan 9 – Jan 14, 2027'][i],
+    bids: r.bids,
+    note: `Bidding closes in ${r.closesIn.toLowerCase()}`,
+    status: i === 0 ? 'new' : 'open',
+  })),
 ];
 
 const STATUS_CONFIG = {
-  new: { label: 'New Lead', variant: 'accent' },
-  awaiting_response: { label: 'Awaiting Your Response', variant: 'warning' },
-  fully_funded: { label: 'Fully Funded — Confirm Now', variant: 'success' },
+  new: { label: 'New lead', variant: 'primary' },
+  open: { label: 'Open for bids', variant: 'warning' },
+  accepted: { label: 'Your quote won', variant: 'success' },
 };
 
 // ============================================
 // 03. COMPONENT
 // ============================================
 export default function AgencyDashboardPage() {
+  const { user, isAgency } = useAuth();
+  const { notify } = useToast();
   const [activeTab, setActiveTab] = useState('leads'); // leads | listings
 
+  const agencyName = isAgency ? user.name : demoUsers.agency.name;
+  const ownListings = packages.filter((p) => p.agency === agencyName);
+  // A freshly "signed-up" demo agency has no listings — show samples instead
+  const listings = ownListings.length ? ownListings : packages.slice(0, 4);
+  const stats = buildStats(listings, LEADS);
+  const demo = (msg) => notify(`Demo only — ${msg}`);
+
   return (
-    <div className="agency-dash">
+    <div className="dash page">
       <div className="container">
         {/* Header */}
-        <div className="agency-dash__header">
+        <header className="dash__header" data-reveal>
           <div>
-            <h1>Agency Dashboard</h1>
-            <p>Manage your listings and respond to group trip requests.</p>
+            <span className="eyebrow eyebrow--coral">Agency dashboard · demo</span>
+            <h1 className="page-title">
+              Namaste, <span className="accent-italic">{agencyName}</span>
+            </h1>
+            <p className="page-lede">Manage your packages and bid on custom trip requests from travellers.</p>
           </div>
-          <Button variant="accent" icon={<PlusIcon size={16} />}>
-            Add New Package
+          <Button variant="primary" icon={<PlusIcon size={16} />} onClick={() => demo('the package builder isn’t live yet.')}>
+            Add new package
           </Button>
-        </div>
+        </header>
 
-        {/* Stats grid */}
-        <div className="agency-dash__stats">
-          {STATS.map((stat) => (
-            <Card key={stat.label} padding="md" className="agency-dash__stat-card">
-              <div className="agency-dash__stat-icon">{stat.icon}</div>
-              <div>
-                <span className="agency-dash__stat-value">{stat.value}</span>
-                <span className="agency-dash__stat-label">{stat.label}</span>
-              </div>
-            </Card>
+        {!isAgency && (
+          <p className="dash__preview-note">
+            You&apos;re previewing the dashboard with a sample agency.{' '}
+            <Link to="/signup?role=agency">Sign up as an agency</Link> to see your own name here.
+          </p>
+        )}
+
+        {/* Stats */}
+        <ul className="dash__stats">
+          {stats.map((stat, i) => (
+            <li key={stat.label} className="dash__stat" data-reveal style={{ '--reveal-delay': `${i * 90}ms` }}>
+              <span className="dash__stat-icon">{stat.icon}</span>
+              <span className="dash__stat-value"><CountUpText text={stat.value} /></span>
+              <span className="dash__stat-label">{stat.label}</span>
+              <span className="dash__stat-note">{stat.note}</span>
+            </li>
           ))}
-        </div>
+        </ul>
 
         {/* Tabs */}
-        <div className="agency-dash__tabs">
+        <div className="dash__tabs" role="tablist" aria-label="Dashboard sections">
           <button
-            className={`agency-dash__tab ${activeTab === 'leads' ? 'agency-dash__tab--active' : ''}`}
+            type="button"
+            role="tab"
+            id="tab-leads"
+            aria-selected={activeTab === 'leads'}
+            aria-controls="panel-leads"
+            className="dash__tab"
             onClick={() => setActiveTab('leads')}
           >
-            Incoming Trip Requests
+            <GavelIcon size={16} /> Trip requests <span className="dash__tab-count">{LEADS.length}</span>
           </button>
           <button
-            className={`agency-dash__tab ${activeTab === 'listings' ? 'agency-dash__tab--active' : ''}`}
+            type="button"
+            role="tab"
+            id="tab-listings"
+            aria-selected={activeTab === 'listings'}
+            aria-controls="panel-listings"
+            className="dash__tab"
             onClick={() => setActiveTab('listings')}
           >
-            My Listings
+            <RouteIcon size={16} /> My listings <span className="dash__tab-count">{listings.length}</span>
           </button>
         </div>
 
-        {/* Leads tab */}
+        {/* Leads */}
         {activeTab === 'leads' && (
-          <div className="agency-dash__leads">
-            {INCOMING_LEADS.map((lead) => {
-              const statusInfo = STATUS_CONFIG[lead.status];
+          <div className="dash__leads" role="tabpanel" id="panel-leads" aria-labelledby="tab-leads">
+            {LEADS.map((lead, i) => {
+              const status = STATUS_CONFIG[lead.status];
               return (
-                <Card key={lead.id} padding="lg" className="lead-card">
-                  <div className="lead-card__main">
-                    <div className="lead-card__top">
+                <article key={lead.id} className="lead" data-reveal style={{ '--reveal-delay': `${i * 90}ms` }}>
+                  <div className="lead__id mono">{lead.id}</div>
+                  <div className="lead__main">
+                    <div className="lead__top">
                       <h3>{lead.destination}</h3>
-                      <Badge variant={statusInfo.variant}>{statusInfo.label}</Badge>
+                      <Badge variant={status.variant} size="sm">{status.label}</Badge>
                     </div>
-                    <div className="lead-card__meta">
-                      <span><MapPinIcon size={14} /> Group request</span>
-                      <span><UsersIcon size={14} /> {lead.groupSize} travellers</span>
+                    <div className="lead__meta">
+                      <span><UsersIcon size={14} /> {lead.pax} travellers</span>
                       <span><CalendarIcon size={14} /> {lead.dates}</span>
-                      <span><WalletIcon size={14} /> ₹{lead.budget.toLocaleString('en-IN')}/person budget</span>
+                      <span><WalletIcon size={14} /> {formatINR(lead.budget)} / person</span>
+                      <span><GavelIcon size={14} /> {lead.bids} {lead.bids === 1 ? 'bid' : 'bids'} so far</span>
                     </div>
-                    <div className="lead-card__commitment">
-                      <ClockIcon size={13} />
-                      {lead.paidSoFar} of {lead.groupSize} travellers have already committed funds
-                    </div>
+                    <p className="lead__note"><ClockIcon size={13} /> {lead.note}</p>
                   </div>
-                  <div className="lead-card__action">
-                    <Button variant="primary">Send Proposal</Button>
+                  <div className="lead__action">
+                    {lead.status === 'accepted' ? (
+                      <Button variant="outline" onClick={() => demo('booking confirmation isn’t live yet.')}>
+                        View booking
+                      </Button>
+                    ) : (
+                      <Button variant="ink" icon={<SendIcon size={15} />} onClick={() => demo('proposals can’t be sent yet.')}>
+                        Send proposal
+                      </Button>
+                    )}
                   </div>
-                </Card>
+                </article>
               );
             })}
           </div>
         )}
 
-        {/* Listings tab */}
+        {/* Listings */}
         {activeTab === 'listings' && (
-          <div className="agency-dash__listings">
-            {packages.slice(0, 4).map((pkg) => (
-              <Card key={pkg.id} padding="none" className="listing-row">
-                <img src={pkg.image} alt={pkg.title} className="listing-row__image" />
-                <div className="listing-row__body">
-                  <h4>{pkg.title}</h4>
-                  <span className="listing-row__region"><MapPinIcon size={13} /> {pkg.region}</span>
+          <div className="dash__listings" role="tabpanel" id="panel-listings" aria-labelledby="tab-listings">
+            {listings.map((pkg, i) => (
+              <article key={pkg.id} className="listing" data-reveal style={{ '--reveal-delay': `${i * 90}ms` }}>
+                <SmartImage src={pkg.image} alt={pkg.title} className="listing__img" />
+                <div className="listing__body">
+                  <span className="mono listing__code">{pkg.code}</span>
+                  <h3><Link to={`/trip/${pkg.id}`}>{pkg.title}</Link></h3>
+                  <span className="listing__region"><MapPinIcon size={13} /> {pkg.region}</span>
                 </div>
-                <div className="listing-row__stats">
-                  <div>
-                    <span className="listing-row__stat-value">₹{pkg.price.toLocaleString('en-IN')}</span>
-                    <span className="listing-row__stat-label">per person</span>
-                  </div>
-                  <div>
-                    <span className="listing-row__stat-value">{pkg.reviews}</span>
-                    <span className="listing-row__stat-label">bookings</span>
-                  </div>
-                </div>
-                <Button variant="outline" size="sm">Edit</Button>
-              </Card>
+                <dl className="listing__stats">
+                  <div><dt>Fare / pp</dt><dd>{formatINR(pkg.price)}</dd></div>
+                  <div><dt>Bookings</dt><dd>{pkg.bookings.toLocaleString('en-IN')}</dd></div>
+                  <div><dt>Rating</dt><dd>{pkg.rating}</dd></div>
+                </dl>
+                <Button variant="outline" size="sm" icon={<PencilIcon size={14} />} onClick={() => demo('editing listings isn’t live yet.')}>
+                  Edit
+                </Button>
+              </article>
             ))}
           </div>
         )}

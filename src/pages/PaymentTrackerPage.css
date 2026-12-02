@@ -1,118 +1,179 @@
 /* ============================================
-   01. PAGE SHELL
+   01. LAYOUT
    ============================================ */
-.payment-page {
-  padding: var(--space-7) 0 var(--space-9);
+.pay__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: var(--space-5);
 }
 
-.payment-page__inner {
+.pay__back:hover {
+  color: var(--coral-text);
+}
+
+.pay__layout {
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: 1fr 360px;
   gap: var(--space-7);
   align-items: start;
 }
 
-/* ============================================
-   02. HEADER
-   ============================================ */
-.payment-page__header {
-  margin-bottom: var(--space-6);
-}
-
-.payment-page__header h1 {
-  font-size: 2rem;
-  margin: var(--space-3) 0 var(--space-3);
-}
-
-.payment-page__meta {
+.pay__main {
   display: flex;
+  flex-direction: column;
   gap: var(--space-5);
-  flex-wrap: wrap;
+  min-width: 0;
 }
 
-.payment-page__meta span {
+.pay__meta {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.pay__meta span {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
 }
 
 /* ============================================
-   03. CONFIRMED CARD
+   02. CONFIRMED CARD
    ============================================ */
-.payment-page__confirmed-card {
+.pay__confirmed {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
-  margin-top: var(--space-5);
-  border-color: var(--color-success);
-  background: var(--color-success-bg);
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--teal-soft);
+  animation: modal-pop 420ms cubic-bezier(.2, .9, .3, 1.25);
 }
 
-.payment-page__confirmed-icon {
-  color: var(--color-success);
-  flex-shrink: 0;
-}
-
-.payment-page__confirmed-card h3 {
-  font-size: 1.1rem;
+.pay__confirmed h3 {
+  font-size: 1.7rem;
   margin-bottom: 4px;
 }
 
-.payment-page__confirmed-card p {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
+.pay__confirmed p {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
 }
 
 /* ============================================
-   04. SIDEBAR
+   03. SIDEBAR
    ============================================ */
-.payment-page__sidebar {
+.pay__aside {
   position: sticky;
-  top: 96px;
-}
-
-.payment-page__sidebar h3 {
-  font-size: 1.05rem;
-  margin-bottom: var(--space-3);
-}
-
-.payment-page__your-share {
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  line-height: 1.1;
-}
-
-.payment-page__share-label {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-bottom: var(--space-5);
-}
-
-.payment-page__agency-info {
+  top: calc(var(--nav-h) + var(--space-5));
   display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.825rem;
-  color: var(--text-secondary);
-  margin: var(--space-4) 0;
-  padding: var(--space-3);
-  background: var(--bg-muted);
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pay__share {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--space-5);
+  background: var(--card-raised);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+[data-theme="dark"] .pay__share {
+  border-color: var(--line-strong);
+  box-shadow: 8px 8px 0 var(--coral);
+}
+
+.pay__share-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--coral-text);
+}
+
+.pay__share-value {
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  line-height: 1;
+}
+
+.pay__share-sub {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.pay__perf {
+  margin: var(--space-3) calc(var(--space-5) * -1);
+}
+
+.pay__share-note {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.pay__agency {
+  display: flex;
+  gap: 12px;
+  padding: var(--space-4);
+  border: 1.5px dashed var(--line-strong);
   border-radius: var(--radius-md);
 }
 
+.pay__agency > svg {
+  flex-shrink: 0;
+  color: var(--teal);
+  margin-top: 2px;
+}
+
+.pay__agency div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pay__agency span {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.pay__agency a {
+  margin-top: 4px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--coral-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ============================================
-   05. RESPONSIVE
+   04. RESPONSIVE
    ============================================ */
-@media (max-width: 900px) {
-  .payment-page__inner {
+@media (max-width: 1024px) {
+  .pay__layout {
     grid-template-columns: 1fr;
   }
 
-  .payment-page__sidebar {
+  .pay__aside {
     position: static;
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 560px) {
+  .pay__confirmed {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

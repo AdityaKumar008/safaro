@@ -3,62 +3,88 @@
 // ============================================
 import Avatar from '../ui/Avatar';
 import Badge from '../ui/Badge';
-import { WalletIcon, CheckCircleIcon, ClockIcon } from '../icons';
+import { WalletIcon, CheckCircleIcon, ClockIcon, BellIcon } from '../icons';
+import CountUp from '../ui/CountUp';
+import { formatINR, percent as toPercent } from '../../utils/format';
 import './PaymentTracker.css';
 
 // ============================================
 // 02. COMPONENT
+// `share` = per-person price of the accepted proposal.
 // ============================================
-export default function PaymentTracker({ groupRequest, onNudge }) {
-  const { members, perPersonShare, totalBudget } = groupRequest;
+export default function PaymentTracker({ members, share, onNudge }) {
   const paidMembers = members.filter((m) => m.status === 'paid');
-  const pendingMembers = members.filter((m) => m.status === 'pending');
-  const collected = paidMembers.length * perPersonShare;
-  const percent = Math.round((collected / totalBudget) * 100);
+  const pendingMembers = members.filter((m) => m.status !== 'paid');
+  const total = share * members.length;
+  const collected = share * paidMembers.length;
+  const pct = toPercent(collected, total);
+  const complete = members.length > 0 && pendingMembers.length === 0;
 
   return (
-    <div className="payment-tracker">
+    <section className="tracker" aria-labelledby="tracker-title" data-reveal>
       {/* Header */}
-      <div className="payment-tracker__header">
-        <div className="payment-tracker__title">
+      <div className="tracker__header">
+        <div className="tracker__title">
           <WalletIcon size={20} />
-          <h3>Group Payment Status</h3>
+          <h3 id="tracker-title">Group payment status</h3>
         </div>
-        <Badge variant={percent === 100 ? 'success' : 'warning'}>
-          {percent}% collected
+        <Badge variant={complete ? 'success' : 'warning'}>
+          <CountUp value={pct} format={(n) => `${Math.round(n)}% collected`} duration={800} />
         </Badge>
       </div>
 
-      {/* Avatar row — the signature element */}
-      <div className="payment-tracker__avatars">
-        {members.map((member) => (
-          <div key={member.id} className="payment-tracker__avatar-item">
+      {/* Seats — one per traveller */}
+      <ul className="tracker__seats">
+        {members.map((member, i) => (
+          <li
+            key={member.id}
+            className={`tracker__seat tracker__seat--${member.status}`}
+            data-reveal="zoom"
+            style={{ '--reveal-delay': `${150 + i * 70}ms` }}
+          >
+            <span className="tracker__seat-no">Seat {String(i + 1).padStart(2, '0')}</span>
             <Avatar name={member.name} size={52} status={member.status} />
-            <span className="payment-tracker__member-name">{member.name.split(' ')[0]}</span>
-          </div>
+            <span className="tracker__seat-name">
+              {member.name.split(' ')[0]}
+              {member.isYou && <em> (you)</em>}
+            </span>
+            <span className="tracker__seat-status">{member.status === 'paid' ? 'Paid' : 'Pending'}</span>
+          </li>
         ))}
+      </ul>
+
+      {/* Rail-track progress */}
+      <div
+        className="tracker__track"
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={pct}
+        aria-label="Share of the trip cost collected"
+      >
+        <div className="tracker__fill" style={{ width: `${pct}%` }} />
+        <span className="tracker__engine" style={{ left: `${pct}%` }} />
       </div>
 
-      {/* Progress bar */}
-      <div className="payment-tracker__bar-track">
-        <div className="payment-tracker__bar-fill" style={{ width: `${percent}%` }} />
-      </div>
-
-      {/* Stats row */}
-      <div className="payment-tracker__stats">
-        <div className="payment-tracker__stat">
-          <span className="payment-tracker__stat-value">₹{collected.toLocaleString('en-IN')}</span>
-          <span className="payment-tracker__stat-label">Collected of ₹{totalBudget.toLocaleString('en-IN')}</span>
+      {/* Stats */}
+      <div className="tracker__stats">
+        <div>
+          <span className="tracker__stat-value"><CountUp value={collected} format={formatINR} /></span>
+          <span className="tracker__stat-label">collected of {formatINR(total)}</span>
         </div>
-        <div className="payment-tracker__stat">
-          <span className="payment-tracker__stat-value">{paidMembers.length}/{members.length}</span>
-          <span className="payment-tracker__stat-label">Members paid</span>
+        <div>
+          <span className="tracker__stat-value"><CountUp value={paidMembers.length} format={(n) => `${Math.round(n)}/${members.length}`} duration={800} /></span>
+          <span className="tracker__stat-label">travellers paid</span>
+        </div>
+        <div>
+          <span className="tracker__stat-value"><CountUp value={share} format={formatINR} /></span>
+          <span className="tracker__stat-label">per person</span>
         </div>
       </div>
 
-      {/* Pending list with nudge action */}
+      {/* Pending list */}
       {pendingMembers.length > 0 && (
-        <div className="payment-tracker__pending">
+        <div className="tracker__pending">
           <h4>
             <ClockIcon size={14} />
             Waiting on {pendingMembers.length} {pendingMembers.length === 1 ? 'person' : 'people'}
@@ -66,22 +92,27 @@ export default function PaymentTracker({ groupRequest, onNudge }) {
           <ul>
             {pendingMembers.map((member) => (
               <li key={member.id}>
-                <span>{member.name}</span>
-                <button className="payment-tracker__nudge-btn" onClick={() => onNudge?.(member)}>
-                  Send reminder
-                </button>
+                <span>
+                  {member.name}
+                  {member.isYou && <em> (you)</em>}
+                </span>
+                {!member.isYou && (
+                  <button type="button" className="tracker__nudge" onClick={() => onNudge?.(member)}>
+                    <BellIcon size={13} /> Send reminder
+                  </button>
+                )}
               </li>
             ))}
           </ul>
         </div>
       )}
 
-      {percent === 100 && (
-        <div className="payment-tracker__complete">
+      {complete && (
+        <div className="tracker__complete">
           <CheckCircleIcon size={16} />
-          All members have paid — booking confirmed with the agency.
+          Everyone has paid — the booking is confirmed with the agency.
         </div>
       )}
-    </div>
+    </section>
   );
 }

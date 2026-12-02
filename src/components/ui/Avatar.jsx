@@ -1,19 +1,14 @@
 // ============================================
 // 01. IMPORTS
 // ============================================
+import { initials } from '../../utils/format';
 import './Avatar.css';
 
 // ============================================
 // 02. HELPERS
 // ============================================
-function getInitials(name = '') {
-  const parts = name.trim().split(' ');
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-}
-
-// Deterministic color pick from a small, on-brand palette
-const PALETTE = ['#0B5345', '#E8871E', '#146C5A', '#C66E0F', '#2E7D32', '#8A857A'];
+// Deterministic colour pick from the brand palette
+const PALETTE = ['#D24A1F', '#0E5A5C', '#2D4A6B', '#A8661A', '#1A7F73', '#7D4B78'];
 function colorForName(name = '') {
   const sum = name.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
   return PALETTE[sum % PALETTE.length];
@@ -23,30 +18,33 @@ function colorForName(name = '') {
 // 03. COMPONENT
 // ============================================
 export default function Avatar({
-  name,
+  name = '',
   size = 40,
   status = null, // 'paid' | 'pending' | null
   image = null,
 }) {
-  const bg = colorForName(name);
+  const label = status ? `${name} — ${status === 'paid' ? 'paid' : 'payment pending'}` : name;
 
   return (
-    <div
+    <span
       className={`avatar ${status ? `avatar--${status}` : ''}`}
       style={{ width: size, height: size }}
-      title={name}
+      title={label}
+      role="img"
+      aria-label={label}
     >
       {image ? (
-        <img src={image} alt={name} className="avatar__img" />
+        <img src={image} alt="" className="avatar__img" />
       ) : (
         <span
           className="avatar__initials"
-          style={{ background: bg, fontSize: size * 0.38 }}
+          style={{ background: colorForName(name), fontSize: Math.round(size * 0.36) }}
+          aria-hidden="true"
         >
-          {getInitials(name)}
+          {initials(name)}
         </span>
       )}
-      {status === 'paid' && <span className="avatar__check">✓</span>}
-    </div>
+      {status === 'paid' && <span className="avatar__check" aria-hidden="true">✓</span>}
+    </span>
   );
 }

@@ -1,0 +1,5 @@
+/* Digits keep a fixed width while counting, so nothing jiggles */
+.countup {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

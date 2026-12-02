@@ -1,47 +1,80 @@
 /* ============================================
-   01. FOOTER SHELL
+   01. SHELL — always a dark "night" band
    ============================================ */
 .footer {
-  background: var(--bg-surface);
-  border-top: 1px solid var(--border-subtle);
-  margin-top: var(--space-9);
+  --f-bg: var(--deep);
+  --f-ink: #F2F7F5;
+  --f-soft: rgba(242, 247, 245, 0.66);
+  --f-line: rgba(242, 247, 245, 0.14);
+
+  position: relative;
+  margin-top: var(--space-8);
+  padding: var(--space-8) 0 var(--space-5);
+  background: var(--f-bg);
+  color: var(--f-ink);
+  overflow: hidden;
 }
 
-.footer__inner {
+[data-theme="dark"] .footer {
+  --f-bg: #04100F;
+  border-top: 1px solid var(--line);
+}
+
+/* Perforated top edge, like a torn ticket */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: radial-gradient(circle at 10px 0, var(--paper) 9px, transparent 9.5px) 0 0 / 20px 18px repeat-x;
+}
+
+.footer .logo {
+  color: var(--f-ink);
+}
+
+/* ============================================
+   02. TOP ROW
+   ============================================ */
+.footer__top {
   display: flex;
   justify-content: space-between;
   gap: var(--space-7);
-  padding: var(--space-8) 0 var(--space-6);
   flex-wrap: wrap;
 }
 
-/* ============================================
-   02. BRAND BLOCK
-   ============================================ */
 .footer__brand {
-  max-width: 320px;
-}
-
-.footer__logo {
+  max-width: 360px;
   display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--color-primary);
-  margin-bottom: var(--space-3);
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 .footer__tagline {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  line-height: 1.6;
+  color: var(--f-soft);
+  font-size: 0.95rem;
 }
 
-/* ============================================
-   03. LINK COLUMNS
-   ============================================ */
+.footer__mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 9px 14px;
+  border: 1px solid var(--f-line);
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  color: var(--f-ink);
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+
+.footer__mail:hover {
+  border-color: var(--sun);
+  color: var(--sun);
+}
+
 .footer__cols {
   display: flex;
   gap: var(--space-8);
@@ -51,46 +84,65 @@
 .footer__col {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  min-width: 140px;
+  gap: 10px;
+  min-width: 150px;
 }
 
-.footer__col h4 {
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 700;
+.footer__col-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  margin-bottom: 4px;
+  color: var(--sun);
+  margin-bottom: 6px;
 }
 
-.footer__col a {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  transition: color var(--transition-fast);
+.footer__link {
+  color: var(--f-soft);
+  font-size: 0.95rem;
+  transition: color var(--t-fast), transform var(--t-fast);
 }
 
-.footer__col a:hover {
-  color: var(--color-primary);
-}
-
-.footer__contact-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.footer__link:hover {
+  color: var(--f-ink);
+  transform: translateX(3px);
 }
 
 /* ============================================
-   04. BOTTOM BAR
+   03. GIANT WORDMARK
+   ============================================ */
+.footer__wordmark {
+  margin-top: var(--space-7);
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 22vw, 17rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(242, 247, 245, 0.22);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.footer__wordmark span {
+  color: var(--coral-text);
+  -webkit-text-stroke: 0;
+}
+
+/* ============================================
+   04. BOTTOM STRIP
    ============================================ */
 .footer__bottom {
   display: flex;
   justify-content: space-between;
-  padding: var(--space-5) 0;
-  border-top: 1px solid var(--border-subtle);
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  gap: var(--space-3);
   flex-wrap: wrap;
-  gap: var(--space-2);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--f-line);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--f-soft);
 }

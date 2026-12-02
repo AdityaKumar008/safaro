@@ -1,92 +1,191 @@
 /* ============================================
-   01. PAGE SHELL
+   01. HEADER
    ============================================ */
-.proposal-page {
-  padding: var(--space-7) 0 var(--space-9);
+.compare--has-bar {
+  padding-bottom: 160px;
+}
+
+.compare__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--space-4);
+}
+
+.compare__summary li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--line-strong);
+  background: var(--card-raised);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.compare__summary svg {
+  color: var(--coral-text);
 }
 
 /* ============================================
-   02. HEADER
+   02. AT-A-GLANCE TABLE
    ============================================ */
-.proposal-page__header {
-  margin-bottom: var(--space-7);
+.compare__table-wrap {
+  margin: var(--space-6) 0 var(--space-7);
+  overflow-x: auto;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--card);
 }
 
-.proposal-page__header h1 {
-  font-size: 2.1rem;
-  margin-bottom: var(--space-2);
+[data-theme="dark"] .compare__table-wrap {
+  border-color: var(--line-strong);
 }
 
-.proposal-page__header > p {
-  color: var(--text-secondary);
-  margin-bottom: var(--space-4);
+.compare__table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
 }
 
-.proposal-page__summary {
-  display: flex;
-  gap: var(--space-5);
-  flex-wrap: wrap;
-  padding: var(--space-4);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+.compare__table th,
+.compare__table td {
+  padding: 14px 18px;
+  text-align: left;
+  white-space: nowrap;
 }
 
-.proposal-page__summary-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.875rem;
+.compare__table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
   font-weight: 600;
-  color: var(--text-primary);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  background: var(--paper-deep);
+}
+
+.compare__table tbody tr + tr {
+  border-top: 1px dashed var(--line-strong);
+}
+
+.compare__table tbody th {
+  font-weight: 600;
+}
+
+.compare__table tr.is-selected {
+  background: var(--sun-soft);
+}
+
+.compare__table .is-best {
+  color: var(--coral-text);
+  font-weight: 700;
+}
+
+.compare__table .is-over {
+  color: var(--bad);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.compare__table .is-under {
+  color: var(--ok);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.compare__star {
+  fill: var(--sun);
+  stroke: var(--sun);
+  vertical-align: -2px;
 }
 
 /* ============================================
    03. GRID
    ============================================ */
-.proposal-page__grid {
+.compare__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-5);
-  margin-bottom: var(--space-7);
+  align-items: stretch;
 }
 
 /* ============================================
-   04. CONFIRMATION BAR
+   04. CONFIRM BAR
    ============================================ */
-.proposal-page__confirm-bar {
-  position: sticky;
-  bottom: var(--space-5);
+.compare__bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  padding: var(--space-4) 0;
+  background: var(--ink);
+  color: var(--on-ink);
+  animation: bar-up 320ms cubic-bezier(.2, .9, .3, 1.2);
+}
+
+.compare__bar::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: radial-gradient(circle at 8px 16px, var(--ink) 8px, transparent 8.5px) 0 0 / 16px 16px repeat-x;
+}
+
+.compare__bar-inner {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-5);
-  background: var(--bg-surface);
-  border: 1.5px solid var(--color-success);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
   flex-wrap: wrap;
 }
 
-.proposal-page__confirm-bar strong {
-  color: var(--color-success);
+.compare__bar p {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.compare__bar .mono {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sun);
+}
+
+.compare__bar strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+@keyframes bar-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
 }
 
 /* ============================================
    05. RESPONSIVE
    ============================================ */
-@media (max-width: 960px) {
-  .proposal-page__grid {
-    grid-template-columns: 1fr;
-    max-width: 480px;
+@media (max-width: 1024px) {
+  .compare__grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 600px) {
-  .proposal-page__confirm-bar {
-    flex-direction: column;
-    align-items: stretch;
-    text-align: center;
+@media (max-width: 680px) {
+  .compare__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .compare__bar .btn {
+    width: 100%;
   }
 }

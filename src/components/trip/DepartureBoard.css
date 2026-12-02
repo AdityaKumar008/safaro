@@ -1,0 +1,156 @@
+/* ============================================
+   01. BOARD SHELL — always dark, like a station board
+   ============================================ */
+.board {
+  --b-bg: var(--grad-sea);
+  --b-cell: rgba(255, 255, 255, 0.06);
+  --b-text: #F7BE55;
+  --b-dim: rgba(247, 190, 85, 0.55);
+  --b-line: rgba(255, 255, 255, 0.06);
+
+  background: var(--b-bg);
+  color: var(--b-text);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  font-family: var(--font-mono);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), var(--shadow-lg);
+  overflow: hidden;
+}
+
+.board__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.board__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #F2F7F5;
+  font-weight: 600;
+}
+
+.board__live i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FF7A4D;
+  box-shadow: 0 0 0 0 rgba(255, 122, 77, 0.6);
+  animation: board-pulse 1.6s infinite;
+}
+
+.board__note {
+  color: rgba(242, 247, 245, 0.5);
+}
+
+/* ============================================
+   02. GRID
+   ============================================ */
+.board__head,
+.board__row {
+  display: grid;
+  grid-template-columns: 1.1fr 2fr 0.6fr 1.2fr 0.6fr 0.9fr;
+  gap: 6px;
+  align-items: center;
+}
+
+.board__head {
+  padding: 0 4px 10px;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 247, 245, 0.45);
+}
+
+.board__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.board__row {
+  animation: board-flip 520ms cubic-bezier(.3, 1.2, .5, 1) both;
+  transform-origin: 50% 0;
+}
+
+/* Each cell looks like a split-flap tile */
+.board__cell {
+  position: relative;
+  padding: 10px 8px;
+  border-radius: 4px;
+  background: var(--b-cell);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.board__cell::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.board__cell--dim {
+  color: var(--b-dim);
+}
+
+.board__cell--dest {
+  color: #F2F7F5;
+  font-weight: 600;
+}
+
+.board__cell--bids {
+  color: #52C7B8;
+  text-align: center;
+}
+
+@keyframes board-flip {
+  0% { opacity: 0; transform: rotateX(-80deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes board-pulse {
+  70% { box-shadow: 0 0 0 8px rgba(255, 122, 77, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 122, 77, 0); }
+}
+
+/* ============================================
+   03. RESPONSIVE — drop the less useful columns
+   ============================================ */
+@media (max-width: 640px) {
+  .board {
+    padding: var(--space-4);
+  }
+
+  .board__head,
+  .board__row {
+    grid-template-columns: 2fr 0.7fr 1.3fr 0.7fr;
+  }
+
+  .board__head span:nth-child(1),
+  .board__head span:nth-child(6),
+  .board__row span:nth-child(1),
+  .board__row span:nth-child(6) {
+    display: none;
+  }
+
+  .board__cell {
+    font-size: 0.74rem;
+    padding: 9px 6px;
+  }
+}

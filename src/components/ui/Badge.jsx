@@ -8,15 +8,18 @@ import './Badge.css';
 // ============================================
 export default function Badge({
   children,
-  variant = 'neutral', // neutral | success | warning | danger | accent | primary
+  variant = 'neutral', // neutral | ink | primary | accent | teal | success | warning | danger
   icon = null,
   size = 'md', // sm | md
+  className = '', // previously ignored — positioning classes never applied
 }) {
-  const classes = ['badge', `badge--${variant}`, `badge--${size}`].join(' ');
+  const classes = ['badge', `badge--${variant}`, `badge--${size}`, className]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <span className={classes}>
-      {icon && <span className="badge__icon">{icon}</span>}
+      {icon && <span className="badge__icon" aria-hidden="true">{icon}</span>}
       {children}
     </span>
   );

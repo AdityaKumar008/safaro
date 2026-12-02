@@ -1,72 +1,100 @@
 // ============================================
 // 01. IMPORTS
 // ============================================
-import Card from '../ui/Card';
 import Badge from '../ui/Badge';
 import Button from '../ui/Button';
-import { ShieldCheckIcon, ClockIcon, StarIcon, CheckCircleIcon } from '../icons';
+import { ShieldCheckIcon, ClockIcon, StarIcon, CheckCircleIcon, MapPinIcon } from '../icons';
+import { formatINR } from '../../utils/format';
 import './ProposalCard.css';
 
 // ============================================
-// 02. COMPONENT
+// 02. COMPONENT — an agency's bid, drawn as a quote slip
 // ============================================
-export default function ProposalCard({ proposal, isBestValue = false, onAccept }) {
-  const { agency, pricePerPerson, totalPrice, itinerarySummary, inclusions, responseTime, rating } = proposal;
+export default function ProposalCard({
+  proposal,
+  groupSize = 1,
+  isBestValue = false,
+  isSelected = false,
+  onAccept,
+  revealDelay = 0,
+}) {
+  const { agency, pricePerPerson, itinerarySummary, inclusions, responseTime, rating } = proposal;
+  const total = pricePerPerson * groupSize;
+
+  const classes = [
+    'quote',
+    isBestValue ? 'quote--best' : '',
+    isSelected ? 'quote--selected' : '',
+  ].filter(Boolean).join(' ');
 
   return (
-    <Card padding="lg" className={`proposal-card ${isBestValue ? 'proposal-card--best' : ''}`}>
-      {isBestValue && <Badge variant="accent" className="proposal-card__best-tag">Best Value</Badge>}
+    <article
+      className={classes}
+      data-tilt="3"
+      data-reveal
+      style={{ '--reveal-delay': `${revealDelay}ms` }}
+      aria-label={`Proposal from ${agency.name}`}
+    >
+      {isBestValue && <span className="quote__ribbon">Best fare</span>}
 
       {/* Agency header */}
-      <div className="proposal-card__header">
-        <div className="proposal-card__agency">
-          <h3>{agency.name}</h3>
-          {agency.verified && (
-            <span className="proposal-card__verified">
-              <ShieldCheckIcon size={15} />
-              Verified
-            </span>
-          )}
+      <header className="quote__header">
+        <div>
+          <h3 className="quote__agency">{agency.name}</h3>
+          <div className="quote__agency-meta">
+            {agency.verified && (
+              <span className="quote__verified">
+                <ShieldCheckIcon size={14} /> Verified
+              </span>
+            )}
+            <span><MapPinIcon size={13} /> {agency.city}</span>
+          </div>
         </div>
-        <div className="proposal-card__rating">
-          <StarIcon size={14} className="proposal-card__star" />
-          {rating}
-        </div>
-      </div>
+        <span className="quote__rating" aria-label={`Rated ${rating} out of 5`}>
+          <StarIcon size={14} /> {rating}
+        </span>
+      </header>
 
       {/* Price */}
-      <div className="proposal-card__price-block">
-        <span className="proposal-card__price">₹{pricePerPerson.toLocaleString('en-IN')}</span>
-        <span className="proposal-card__price-sub">per person · ₹{totalPrice.toLocaleString('en-IN')} total</span>
+      <div className="quote__price">
+        <span className="quote__price-label">Quoted fare / person</span>
+        <span className="quote__price-value">{formatINR(pricePerPerson)}</span>
+        <span className="quote__price-sub">
+          {formatINR(total)} for {groupSize} {groupSize === 1 ? 'traveller' : 'travellers'}
+        </span>
       </div>
 
-      {/* Itinerary summary */}
-      <p className="proposal-card__summary">{itinerarySummary}</p>
+      <hr className="perforation" />
 
-      {/* Inclusions */}
-      <ul className="proposal-card__inclusions">
+      <p className="quote__summary">{itinerarySummary}</p>
+
+      <ul className="quote__inclusions">
         {inclusions.map((item) => (
           <li key={item}>
-            <CheckCircleIcon size={14} className="proposal-card__check" />
+            <CheckCircleIcon size={14} />
             {item}
           </li>
         ))}
       </ul>
 
-      {/* Response time */}
-      <div className="proposal-card__response-time">
-        <ClockIcon size={13} />
-        Responded in {responseTime}
-      </div>
+      <footer className="quote__footer">
+        <span className="quote__response">
+          <ClockIcon size={13} /> Replied in {responseTime}
+        </span>
+        <Button
+          variant={isSelected ? 'ink' : isBestValue ? 'primary' : 'outline'}
+          fullWidth
+          onClick={() => onAccept?.(proposal)}
+          aria-pressed={isSelected}
+          icon={isSelected ? <CheckCircleIcon size={16} /> : null}
+        >
+          {isSelected ? 'Selected' : 'Accept this quote'}
+        </Button>
+      </footer>
 
-      {/* Action */}
-      <Button
-        variant={isBestValue ? 'accent' : 'outline'}
-        fullWidth
-        onClick={() => onAccept?.(proposal)}
-      >
-        Accept Proposal
-      </Button>
-    </Card>
+      {isSelected && (
+        <Badge variant="ink" size="sm" className="quote__selected-tag">Your pick</Badge>
+      )}
+    </article>
   );
 }

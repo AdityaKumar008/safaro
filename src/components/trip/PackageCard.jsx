@@ -2,9 +2,10 @@
 // 01. IMPORTS
 // ============================================
 import { Link } from 'react-router-dom';
-import Card from '../ui/Card';
 import Badge from '../ui/Badge';
-import { MapPinIcon, ClockIcon, UsersIcon, StarIcon } from '../icons';
+import SmartImage from '../ui/SmartImage';
+import { ClockIcon, UsersIcon, StarIcon, ArrowRightIcon } from '../icons';
+import { formatINR } from '../../utils/format';
 import './PackageCard.css';
 
 // ============================================
@@ -17,59 +18,61 @@ const DIFFICULTY_VARIANT = {
 };
 
 // ============================================
-// 03. COMPONENT
+// 03. COMPONENT — a trip package drawn as a ticket stub
 // ============================================
-export default function PackageCard({ pkg }) {
+export default function PackageCard({ pkg, revealDelay = 0 }) {
+  const nights = Math.max(pkg.days - 1, 0);
+
   return (
-    <Link to={`/trip/${pkg.id}`} className="package-card-link">
-      <Card hoverable padding="none" className="package-card">
-        {/* Image */}
-        <div className="package-card__image-wrap">
-          <img src={pkg.image} alt={pkg.title} className="package-card__image" />
-          <Badge variant={DIFFICULTY_VARIANT[pkg.difficulty] ?? 'neutral'} className="package-card__difficulty">
+    <Link
+      to={`/trip/${pkg.id}`}
+      className="ticket-link"
+      data-tilt="5"
+      data-reveal
+      style={{ '--reveal-delay': `${revealDelay}ms` }}
+      aria-label={`${pkg.title}, ${pkg.region} — ${formatINR(pkg.price)} per person`}>
+      <article className="ticket">
+        {/* Photo */}
+        <div className="ticket__media">
+          <SmartImage src={pkg.image} alt={pkg.title} className="ticket__img" />
+          <Badge variant={DIFFICULTY_VARIANT[pkg.difficulty] ?? 'neutral'} size="sm" className="ticket__difficulty">
             {pkg.difficulty}
           </Badge>
+          <span className="ticket__code">{pkg.code}</span>
         </div>
 
-        {/* Content */}
-        <div className="package-card__body">
-          <div className="package-card__region">
-            <MapPinIcon size={14} />
-            <span>{pkg.region}</span>
+        {/* Body */}
+        <div className="ticket__body">
+          <div className="ticket__route" aria-hidden="true">
+            <span>{pkg.from}</span>
+            <span className="ticket__route-line" />
+            <span>{pkg.to}</span>
           </div>
 
-          <h3 className="package-card__title">{pkg.title}</h3>
+          <h3 className="ticket__title">{pkg.title}</h3>
+          <p className="ticket__region">{pkg.region} · {pkg.style}</p>
 
-          <div className="package-card__meta">
-            <span className="package-card__meta-item">
-              <ClockIcon size={14} />
-              {pkg.duration}
+          <div className="ticket__meta">
+            <span><ClockIcon size={14} /> {pkg.days}D / {nights}N</span>
+            <span><UsersIcon size={14} /> {pkg.groupSize.min}–{pkg.groupSize.max}</span>
+            <span className="ticket__rating">
+              <StarIcon size={14} /> {pkg.rating}
+              <em>({pkg.reviews})</em>
             </span>
-            <span className="package-card__meta-item">
-              <UsersIcon size={14} />
-              {pkg.groupSize}
-            </span>
-          </div>
-
-          <div className="package-card__tags">
-            {pkg.tags.slice(0, 2).map((tag) => (
-              <Badge key={tag} variant="neutral" size="sm">{tag}</Badge>
-            ))}
-          </div>
-
-          <div className="package-card__footer">
-            <div className="package-card__rating">
-              <StarIcon size={14} className="package-card__star" />
-              <span>{pkg.rating}</span>
-              <span className="package-card__reviews">({pkg.reviews})</span>
-            </div>
-            <div className="package-card__price">
-              <span className="package-card__price-value">₹{pkg.price.toLocaleString('en-IN')}</span>
-              <span className="package-card__price-label">per person</span>
-            </div>
           </div>
         </div>
-      </Card>
+
+        {/* Stub */}
+        <div className="ticket__stub">
+          <div className="ticket__fare">
+            <span className="ticket__fare-label">Fare / person</span>
+            <span className="ticket__fare-value">{formatINR(pkg.price)}</span>
+          </div>
+          <span className="ticket__go" aria-hidden="true">
+            <ArrowRightIcon size={18} />
+          </span>
+        </div>
+      </article>
     </Link>
   );
 }

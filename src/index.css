@@ -1,63 +1,86 @@
 /* ============================================
-   01. FONT IMPORTS
+   SAFARO DESIGN SYSTEM — "Teal & Sunset"
+   Sand-white surfaces, deep sea-teal ink, a warm
+   sunset-coral accent and golden-sun highlights.
+   Ticket-stub shapes and mono "printed" details.
+   Fonts are loaded in index.html.
    ============================================ */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter:wght@400;500;600;700;800&display=swap');
 
 /* ============================================
-   02. DESIGN TOKENS — LIGHT THEME (default)
+   01. DESIGN TOKENS — LIGHT ("Golden hour")
    ============================================ */
 :root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --paper: #F8F4ED;
+  --paper-deep: #EFE7DA;
+  --card: #FFFDF9;
+  --card-raised: #FFFFFF;
+
+  /* Ink (text) — deep sea teal instead of black */
+  --ink: #0F2A2E;
+  --ink-soft: #3C5659;
+  --ink-muted: #6A8285;
+  --on-ink: #F8F4ED;
+
+  /* Deep panels (footer, departure board, hero overlays) */
+  --deep: #0B2E33;
+  --deep-2: #0F3B41;
+  --on-deep: #F2F7F5;
+  --on-deep-soft: rgba(242, 247, 245, 0.68);
+
+  /* Lines */
+  --line: rgba(15, 42, 46, 0.12);
+  --line-strong: rgba(15, 42, 46, 0.26);
+
   /* Brand */
-  --color-primary: #0B5345;
-  --color-primary-light: #146C5A;
-  --color-primary-dark: #073A30;
-  --color-accent: #E8871E;
-  --color-accent-light: #F2A04D;
-  --color-accent-dark: #C66E0F;
+  --coral: #E85A2E;          /* sunset — backgrounds, big accents */
+  --coral-deep: #C9461C;     /* hover / pressed */
+  --coral-text: #BC4219;     /* small text on light surfaces (AA) */
+  --on-coral: #FFFFFF;
+  --sun: #F4B13E;            /* golden sun */
+  --sun-soft: #FBE6BC;
+  --teal: #0E5A5C;           /* deep sea */
+  --teal-bright: #1F9184;    /* sea green */
+  --teal-soft: #D6ECE7;
+  --on-teal: #FFFFFF;
+  --dusk: #2D4A6B;           /* twilight blue */
+
+  /* Signature gradients */
+  --grad-sunset: linear-gradient(115deg, #E85A2E 0%, #F27A36 45%, #F4B13E 100%);
+  --grad-sea: linear-gradient(140deg, #0E5A5C 0%, #0B2E33 100%);
+  --grad-accent-text: linear-gradient(100deg, #C9461C 0%, #E85A2E 55%, #EE7F2C 100%);
 
   /* Status */
-  --color-success: #2E7D32;
-  --color-success-bg: #E8F5E9;
-  --color-warning: #B8860B;
-  --color-warning-bg: #FFF7E0;
-  --color-danger: #C0392B;
-  --color-danger-bg: #FCEAE8;
+  --ok: #217A5C;
+  --ok-bg: #D9EEE5;
+  --warn: #965A0C;
+  --warn-bg: #FBEBCB;
+  --bad: #B23A26;
+  --bad-bg: #F8DED6;
 
-  /* Surface */
-  --bg-base: #F7F5F0;
-  --bg-surface: #FFFFFF;
-  --bg-surface-raised: #FFFFFF;
-  --bg-muted: #EFEBE3;
+  /* Shadows (teal-tinted, soft) */
+  --shadow-sm: 0 1px 2px rgba(15, 42, 46, 0.08);
+  --shadow-md: 0 8px 22px -8px rgba(15, 42, 46, 0.2);
+  --shadow-lg: 0 26px 50px -20px rgba(15, 42, 46, 0.34);
+  --shadow-glow: 0 14px 34px -12px rgba(232, 90, 46, 0.55);
+  --ring: 0 0 0 3px rgba(232, 90, 46, 0.25);
 
-  /* Text */
-  --text-primary: #1C1C1A;
-  --text-secondary: #5A564C;
-  --text-muted: #8A857A;
-  --text-on-primary: #FFFFFF;
-  --text-on-accent: #FFFFFF;
-
-  /* Border */
-  --border-subtle: #E4DFD3;
-  --border-default: #D4CFC4;
-  --border-strong: #B5AE9F;
-
-  /* Shadow */
-  --shadow-sm: 0 1px 2px rgba(28, 28, 26, 0.06);
-  --shadow-md: 0 4px 12px rgba(28, 28, 26, 0.08);
-  --shadow-lg: 0 12px 32px rgba(28, 28, 26, 0.12);
-  --shadow-glow: 0 0 0 3px rgba(11, 83, 69, 0.12);
-
-  /* Type scale */
-  --font-display: 'Fraunces', serif;
-  --font-body: 'Inter', sans-serif;
+  /* Type */
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
   /* Radius */
-  --radius-sm: 8px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 22px;
+  --radius-xl: 32px;
   --radius-full: 999px;
 
-  /* Spacing rhythm */
+  /* Spacing */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -68,54 +91,80 @@
   --space-8: 64px;
   --space-9: 96px;
 
-  /* Transition */
-  --transition-fast: 150ms ease;
-  --transition-base: 250ms ease;
+  /* Motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: 150ms var(--ease);
+  --t-base: 260ms var(--ease);
+
+  /* Layout */
+  --nav-h: 72px;
+
+  /* Paper grain (very subtle) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.16 0 0 0 0 0.18 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ============================================
-   03. DESIGN TOKENS — DARK THEME
+   02. DESIGN TOKENS — DARK ("Night sea")
    ============================================ */
 [data-theme="dark"] {
-  --color-primary: #2DD4BF;
-  --color-primary-light: #5EEAD4;
-  --color-primary-dark: #14B8A6;
-  --color-accent: #F2A04D;
-  --color-accent-light: #FBC176;
-  --color-accent-dark: #E8871E;
+  color-scheme: dark;
 
-  --color-success: #4ADE80;
-  --color-success-bg: #14301F;
-  --color-warning: #FBBF24;
-  --color-warning-bg: #332405;
-  --color-danger: #F87171;
-  --color-danger-bg: #341616;
+  --paper: #0A1A1D;
+  --paper-deep: #0E2226;
+  --card: #11272B;
+  --card-raised: #173136;
 
-  --bg-base: #14181A;
-  --bg-surface: #1C2123;
-  --bg-surface-raised: #232930;
-  --bg-muted: #262C2E;
+  --ink: #EAF2EF;
+  --ink-soft: #B3C6C3;
+  --ink-muted: #7E9794;
+  --on-ink: #0A1A1D;
 
-  --text-primary: #F2F0EA;
-  --text-secondary: #B6B1A6;
-  --text-muted: #7C7868;
-  --text-on-primary: #08221C;
-  --text-on-accent: #2A1700;
+  --deep: #061316;
+  --deep-2: #0C2226;
+  --on-deep: #EAF2EF;
+  --on-deep-soft: rgba(234, 242, 239, 0.66);
 
-  --border-subtle: #2A3033;
-  --border-default: #383F42;
-  --border-strong: #4A5256;
+  --line: rgba(234, 242, 239, 0.1);
+  --line-strong: rgba(234, 242, 239, 0.22);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+  --coral: #FF7A4D;
+  --coral-deep: #FF9670;
+  --coral-text: #FF8C62;
+  --on-coral: #1B0D07;
+  --sun: #F7BE55;
+  --sun-soft: #3B2D12;
+  --teal: #52C7B8;
+  --teal-bright: #52C7B8;
+  --teal-soft: #113A37;
+  --on-teal: #06201E;
+  --dusk: #9DBBE3;
+
+  --grad-sunset: linear-gradient(115deg, #FF7A4D 0%, #FF9445 45%, #F7BE55 100%);
+  --grad-sea: linear-gradient(140deg, #123F43 0%, #061316 100%);
+  --grad-accent-text: linear-gradient(100deg, #FF7A4D 0%, #FF9445 50%, #F7BE55 100%);
+
+  --ok: #6FD3A5;
+  --ok-bg: #12332A;
+  --warn: #F7BE55;
+  --warn-bg: #382A10;
+  --bad: #FF8C78;
+  --bad-bg: #3A1A15;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 20px -8px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 26px 54px -18px rgba(0, 0, 0, 0.75);
+  --shadow-glow: 0 14px 34px -12px rgba(255, 122, 77, 0.5);
+  --ring: 0 0 0 3px rgba(255, 122, 77, 0.32);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.95 0 0 0 0 0.85 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ============================================
-   04. RESET & BASE
+   03. RESET & BASE
    ============================================ */
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -123,23 +172,34 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: var(--font-body);
-  background: var(--bg-base);
-  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.55;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
-  transition: background-color var(--transition-base), color var(--transition-base);
+  text-rendering: optimizeLegibility;
+  transition: background-color var(--t-base), color var(--t-base);
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -148,10 +208,22 @@ a {
 }
 
 button {
-  font-family: var(--font-body);
+  font: inherit;
+  color: inherit;
   cursor: pointer;
   border: none;
   background: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
 img {
@@ -163,24 +235,50 @@ ul, ol {
   list-style: none;
 }
 
-/* ============================================
-   05. ACCESSIBILITY — FOCUS STATES
-   ============================================ */
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-  border-radius: var(--radius-sm);
+::selection {
+  background: var(--sun);
+  color: #0F2A2E;
 }
 
 /* ============================================
-   06. REDUCED MOTION
+   04. ACCESSIBILITY
    ============================================ */
+:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -60px;
+  z-index: 300;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 600;
+  transition: top var(--t-fast);
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -189,41 +287,23 @@ select:focus-visible {
 }
 
 /* ============================================
-   07. SCROLLBAR (subtle, branded)
+   05. SCROLLBAR
    ============================================ */
 ::-webkit-scrollbar {
   width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-base);
+  background: var(--paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
+  background: var(--line-strong);
   border-radius: var(--radius-full);
+  border: 2px solid var(--paper);
 }
 
 /* ============================================
-   08. UTILITY CLASSES
-   ============================================ */
-.container {
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 var(--space-5);
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
-
-
-
-/* ============================================
-   09. APP SHELL LAYOUT
+   06. LAYOUT UTILITIES
    ============================================ */
 .app-shell {
   display: flex;
@@ -233,4 +313,314 @@ select:focus-visible {
 
 .app-main {
   flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+@media (max-width: 560px) {
+  .container {
+    padding: 0 var(--space-4);
+  }
+}
+
+.page {
+  padding: var(--space-7) 0 var(--space-9);
+}
+
+/* ============================================
+   07. TYPE UTILITIES
+   ============================================ */
+
+/* Mono "printed" label — e.g. "01 — DISCOVER" */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.eyebrow--plain::before {
+  display: none;
+}
+
+.eyebrow--coral {
+  color: var(--coral-text);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Italic serif accent inside headings — sunset gradient ink */
+.accent-italic {
+  font-style: italic;
+  color: var(--coral-text);
+  background: var(--grad-accent-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.08em; /* keeps the italic overhang from being clipped */
+}
+
+.page-title {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  margin: var(--space-3) 0 var(--space-3);
+}
+
+/* Section scaffolding shared across pages */
+.section {
+  padding: var(--space-8) 0;
+}
+
+.section__head {
+  margin-bottom: var(--space-6);
+}
+
+.section__head--row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.section__title {
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  margin-top: var(--space-3);
+}
+
+.section__lede {
+  max-width: 540px;
+  margin: var(--space-4) 0 var(--space-5);
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: var(--space-7) 0;
+  }
+}
+
+.page-lede {
+  max-width: 620px;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+/* ============================================
+   08. FORM FIELDS (shared by every form)
+   ============================================ */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.field__label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.field__label svg {
+  color: var(--coral-text);
+}
+
+.field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field__input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--card-raised);
+  color: var(--ink);
+  font-size: 0.95rem;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast), background-color var(--t-fast);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.field__input::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.85;
+}
+
+.field__input:hover {
+  border-color: var(--ink-muted);
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--coral);
+  box-shadow: var(--ring);
+}
+
+.field__input[aria-invalid="true"] {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+
+textarea.field__input {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.5;
+}
+
+select.field__input {
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236A8285' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+
+.field__input[type="date"] {
+  min-height: 48px;
+}
+
+[data-theme="dark"] .field__input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+}
+
+.field__error {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--bad);
+}
+
+.field__hint {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+@media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   09. CHIPS (filter pills / choice pills)
+   ============================================ */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform var(--t-fast);
+}
+
+.chip:hover {
+  border-color: var(--teal);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.chip:active {
+  transform: scale(0.96);
+}
+
+.chip[aria-pressed="true"],
+.chip--active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--on-teal);
+  box-shadow: 0 6px 14px -8px var(--teal);
+}
+
+/* ============================================
+   10. DASHED "PERFORATION" RULE
+   ============================================ */
+.perforation {
+  height: 0;
+  border: none;
+  border-top: 2px dashed var(--line-strong);
+}
+
+/* ============================================
+   11. SCROLL REVEAL
+   Uses an animation on `opacity` + `translate`/`scale` (not
+   `transform`), so it never fights a component's own transform
+   or transition. `reveal-on` is set on <html> by index.html.
+   ============================================ */
+.reveal-on [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+}
+
+.reveal-on [data-reveal][data-revealed] {
+  animation: reveal-up 800ms var(--ease) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-on [data-reveal="left"][data-revealed] { animation-name: reveal-left; }
+.reveal-on [data-reveal="right"][data-revealed] { animation-name: reveal-right; }
+.reveal-on [data-reveal="zoom"][data-revealed] { animation-name: reveal-zoom; }
+
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 32px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes reveal-left {
+  from { opacity: 0; translate: -36px 0; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes reveal-right {
+  from { opacity: 0; translate: 36px 0; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes reveal-zoom {
+  from { opacity: 0; scale: 0.94; }
+  to   { opacity: 1; scale: 1; }
 }

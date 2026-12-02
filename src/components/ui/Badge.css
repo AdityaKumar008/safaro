@@ -1,24 +1,27 @@
 /* ============================================
-   01. BASE BADGE
+   01. BASE — small printed "luggage tag" label
    ============================================ */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  font-family: var(--font-mono);
   font-weight: 600;
-  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: var(--radius-xs);
   white-space: nowrap;
   line-height: 1;
 }
 
 .badge--sm {
-  font-size: 0.6875rem;
-  padding: 4px 10px;
+  font-size: 0.62rem;
+  padding: 5px 8px;
 }
 
 .badge--md {
-  font-size: 0.75rem;
-  padding: 6px 13px;
+  font-size: 0.68rem;
+  padding: 6px 10px;
 }
 
 .badge__icon {
@@ -30,39 +33,41 @@
    02. VARIANTS
    ============================================ */
 .badge--neutral {
-  background: var(--bg-muted);
-  color: var(--text-secondary);
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+}
+
+.badge--ink {
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
 .badge--primary {
-  background: rgba(11, 83, 69, 0.1);
-  color: var(--color-primary);
-}
-
-[data-theme="dark"] .badge--primary {
-  background: rgba(45, 212, 191, 0.14);
+  background: var(--coral);
+  color: var(--on-coral);
 }
 
 .badge--accent {
-  background: rgba(232, 135, 30, 0.12);
-  color: var(--color-accent-dark);
+  background: var(--sun);
+  color: #0F2A2E;
 }
 
-[data-theme="dark"] .badge--accent {
-  color: var(--color-accent-light);
+.badge--teal {
+  background: var(--teal-soft);
+  color: var(--teal);
 }
 
 .badge--success {
-  background: var(--color-success-bg);
-  color: var(--color-success);
+  background: var(--ok-bg);
+  color: var(--ok);
 }
 
 .badge--warning {
-  background: var(--color-warning-bg);
-  color: var(--color-warning);
+  background: var(--warn-bg);
+  color: var(--warn);
 }
 
 .badge--danger {
-  background: var(--color-danger-bg);
-  color: var(--color-danger);
+  background: var(--bad-bg);
+  color: var(--bad);
 }

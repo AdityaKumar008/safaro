@@ -1,11 +1,18 @@
 // ============================================
 // 01. IMPORTS
 // ============================================
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { useParams, Link } from 'react-router-dom';
 import Button from '../components/ui/Button';
-import Card from '../components/ui/Card';
 import Badge from '../components/ui/Badge';
-import { packages } from '../data/mockData';
+import Stamp from '../components/ui/Stamp';
+import SmartImage from '../components/ui/SmartImage';
+import PackageCard from '../components/trip/PackageCard';
+import NotFoundPage from './NotFoundPage';
+import { packages, getPackageById, heroImage, durationLabel } from '../data/mockData';
+import { useToast } from '../context/ToastContext';
+import CountUp from '../components/ui/CountUp';
+import { formatINR } from '../utils/format';
 import {
   MapPinIcon,
   ClockIcon,
@@ -13,23 +20,17 @@ import {
   StarIcon,
   CheckCircleIcon,
   ShieldCheckIcon,
-  ArrowRightIcon,
-  MountainIcon,
+  ArrowLeftIcon,
+  GavelIcon,
+  TicketIcon,
+  PlusIcon,
+  MinusIcon,
 } from '../components/icons';
 import './TripDetailPage.css';
 
 // ============================================
-// 02. STATIC SAMPLE ITINERARY (per-day breakdown)
+// 02. HELPERS
 // ============================================
-const SAMPLE_ITINERARY = [
-  { day: 1, title: 'Arrival & Acclimatization', text: 'Arrive at base point, orientation briefing, short local walk to adjust to altitude.' },
-  { day: 2, title: 'Scenic Drive to Core Region', text: 'Long scenic drive through mountain passes with photo stops at key viewpoints.' },
-  { day: 3, title: 'Local Exploration', text: 'Explore villages, monasteries, or landmarks specific to the region with a local guide.' },
-  { day: 4, title: 'Adventure Activity Day', text: 'Optional trekking, lake visit, or cultural immersion activity included in the package.' },
-  { day: 5, title: 'Free Day / Buffer', text: 'Buffer day for weather delays or extra leisure time at your own pace.' },
-  { day: 6, title: 'Return Journey', text: 'Begin return journey with stops at remaining points of interest.' },
-];
-
 const DIFFICULTY_VARIANT = {
   Easy: 'success',
   Moderate: 'warning',
@@ -41,125 +42,223 @@ const DIFFICULTY_VARIANT = {
 // ============================================
 export default function TripDetailPage() {
   const { tripId } = useParams();
-  const navigate = useNavigate();
-  const pkg = packages.find((p) => p.id === tripId) ?? packages[0];
+  const pkg = getPackageById(tripId);
+
+  // Unknown ids used to silently show the first package — now a real "not found"
+  if (!pkg) {
+    return (
+      <NotFoundPage
+        title="That trip isn't on the board."
+        message="The link may be old or mistyped. Browse the current packages instead."
+        ctaLabel="Browse all trips"
+        ctaTo="/browse"
+      />
+    );
+  }
+
+  // `key` resets the traveller count when moving between trips
+  return <TripDetail key={pkg.id} pkg={pkg} />;
+}
+
+function TripDetail({ pkg }) {
+  const { notify } = useToast();
+  const [travellers, setTravellers] = useState(Math.min(2, pkg.groupSize.max));
+
+  // Closest matches first (same style / region), then the most-booked trips,
+  // so every trip shows suggestions — some (e.g. Spiti) have no exact match.
+  const similarity = (p) => (p.style === pkg.style ? 2 : 0) + (p.region === pkg.region ? 1 : 0);
+  const related = packages
+    .filter((p) => p.id !== pkg.id)
+    .sort((a, b) => similarity(b) - similarity(a) || b.bookings - a.bookings)
+    .slice(0, 3);
+
+  const total = pkg.price * travellers;
+  const changeTravellers = (delta) =>
+    setTravellers((n) => Math.min(pkg.groupSize.max, Math.max(1, n + delta)));
 
   return (
-    <div className="trip-detail">
-      {/* Hero image */}
-      <div className="trip-detail__hero">
-        <img src={pkg.image} alt={pkg.title} />
-        <div className="trip-detail__hero-overlay" />
-      </div>
+    <div className="trip">
+      {/* ============================================
+          HERO BANNER
+          ============================================ */}
+      <section className="trip__hero">
+        <SmartImage src={heroImage(pkg.image)} alt={pkg.title} className="trip__hero-img" eager />
+        <div className="trip__hero-shade" />
+        <div className="container trip__hero-content">
+          <Link to="/browse" className="trip__back">
+            <ArrowLeftIcon size={16} /> All trips
+          </Link>
+          <span className="trip__code mono" data-reveal>{pkg.code} · {pkg.style}</span>
+          <h1 className="trip__title" data-reveal style={{ '--reveal-delay': '90ms' }}>{pkg.title}</h1>
+          <p className="trip__region" data-reveal style={{ '--reveal-delay': '160ms' }}>
+            <MapPinIcon size={16} /> {pkg.region}
+          </p>
+        </div>
+      </section>
 
-      <div className="container trip-detail__body">
-        {/* Header block */}
-        <div className="trip-detail__header">
-          <div className="trip-detail__region">
-            <MapPinIcon size={15} />
-            {pkg.region}
+      <div className="container trip__layout">
+        {/* ============================================
+            MAIN COLUMN
+            ============================================ */}
+        <div className="trip__main">
+          <div className="trip__facts" data-reveal>
+            <span><ClockIcon size={16} /> {durationLabel(pkg.days)}</span>
+            <span><UsersIcon size={16} /> {pkg.groupSize.min}–{pkg.groupSize.max} travellers</span>
+            <span className="trip__stars"><StarIcon size={16} /> {pkg.rating} · {pkg.reviews} reviews</span>
+            <Badge variant={DIFFICULTY_VARIANT[pkg.difficulty] ?? 'neutral'}>{pkg.difficulty}</Badge>
           </div>
-          <h1>{pkg.title}</h1>
 
-          <div className="trip-detail__meta-row">
-            <span className="trip-detail__meta-item">
-              <ClockIcon size={15} />
-              {pkg.duration}
-            </span>
-            <span className="trip-detail__meta-item">
-              <UsersIcon size={15} />
-              {pkg.groupSize}
-            </span>
-            <Badge variant={DIFFICULTY_VARIANT[pkg.difficulty]}>{pkg.difficulty}</Badge>
-            <span className="trip-detail__meta-item">
-              <StarIcon size={15} className="trip-detail__star" />
-              {pkg.rating} ({pkg.reviews} reviews)
-            </span>
-          </div>
-
-          <div className="trip-detail__tags">
+          <div className="trip__tags">
             {pkg.tags.map((tag) => (
-              <Badge key={tag} variant="neutral">{tag}</Badge>
+              <Badge key={tag} variant="neutral" size="sm">{tag}</Badge>
+            ))}
+            {pkg.groupTypes.map((g) => (
+              <Badge key={g} variant="teal" size="sm">Good for {g.toLowerCase()}</Badge>
             ))}
           </div>
-        </div>
 
-        <div className="trip-detail__grid">
-          {/* Main content */}
-          <div className="trip-detail__main">
-            <section className="trip-detail__section">
-              <h2>About this trip</h2>
-              <p>
-                Experience {pkg.region} on a {pkg.duration.toLowerCase()} journey designed for
-                groups of {pkg.groupSize.toLowerCase()}. This {pkg.difficulty.toLowerCase()}-grade
-                trip is run by {pkg.agency}, a verified operator with strong traveller ratings.
-                Perfect for friend groups, college trip clubs, or anyone looking to split a
-                well-planned itinerary without the usual coordination hassle.
-              </p>
-            </section>
+          <section className="trip__section" data-reveal>
+            <span className="eyebrow">About this trip</span>
+            <p className="trip__about">
+              A {pkg.days}-day {pkg.style.toLowerCase()} from {pkg.from} to {pkg.to}, run by{' '}
+              <strong>{pkg.agency}</strong> — a verified operator on Safaro. Rated{' '}
+              <strong>{pkg.difficulty.toLowerCase()}</strong>, built for groups of{' '}
+              {pkg.groupSize.min}–{pkg.groupSize.max}, with every inclusion and the full day-wise
+              plan listed below. No hidden extras.
+            </p>
+          </section>
 
-            <section className="trip-detail__section">
-              <h2>Day-wise Itinerary</h2>
-              <div className="trip-detail__itinerary">
-                {SAMPLE_ITINERARY.map((item) => (
-                  <div key={item.day} className="trip-detail__itinerary-item">
-                    <div className="trip-detail__itinerary-day">Day {item.day}</div>
-                    <div>
-                      <h4>{item.title}</h4>
-                      <p>{item.text}</p>
-                    </div>
+          <section className="trip__section" data-reveal>
+            <span className="eyebrow">Day-wise itinerary</span>
+            <ol className="itinerary">
+              {pkg.itinerary.map((day, i) => (
+                <li key={day.title} className="itinerary__day">
+                  <span className="itinerary__num">
+                    <small>Day</small>
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3>{day.title}</h3>
+                    <p>{day.text}</p>
                   </div>
-                ))}
-              </div>
-            </section>
+                </li>
+              ))}
+            </ol>
+          </section>
 
-            <section className="trip-detail__section">
-              <h2>What's Included</h2>
-              <ul className="trip-detail__inclusions">
-                {['Accommodation', 'All meals', 'Private transport', 'Permits & entry fees', 'Local guide'].map((item) => (
-                  <li key={item}>
-                    <CheckCircleIcon size={16} className="trip-detail__check" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
+          <section className="trip__section" data-reveal>
+            <span className="eyebrow">What&apos;s included</span>
+            <ul className="trip__inclusions">
+              {pkg.inclusions.map((item) => (
+                <li key={item}>
+                  <CheckCircleIcon size={17} />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
 
-          {/* Sticky booking sidebar */}
-          <div className="trip-detail__sidebar">
-            <Card padding="lg" className="trip-detail__booking-card">
-              <div className="trip-detail__price-block">
-                <span className="trip-detail__price">₹{pkg.price.toLocaleString('en-IN')}</span>
-                <span className="trip-detail__price-label">per person</span>
-              </div>
-
-              <div className="trip-detail__agency-block">
-                <ShieldCheckIcon size={16} className="trip-detail__verified-icon" />
-                <span>Hosted by <strong>{pkg.agency}</strong></span>
-              </div>
-
-              <Button variant="accent" fullWidth size="lg">
-                Book This Package
-              </Button>
-              <Button
-                variant="outline"
-                fullWidth
-                icon={<ArrowRightIcon size={16} />}
-                iconPosition="right"
-                onClick={() => navigate('/group-request')}
-              >
-                Planning with a group instead?
-              </Button>
-
-              <p className="trip-detail__sidebar-note">
-                <MountainIcon size={13} />
-                Free cancellation up to 7 days before departure
+          <section className="trip__section trip__agency" data-reveal>
+            <Stamp size={96} tone="teal" text="VERIFIED • AADHAAR • PAN • GSTIN • " spin={false}>
+              <ShieldCheckIcon size={24} />
+            </Stamp>
+            <div>
+              <span className="eyebrow eyebrow--plain">Hosted by</span>
+              <h3>{pkg.agency}</h3>
+              <p>
+                Identity and business documents checked by Safaro. Booked {pkg.bookings.toLocaleString('en-IN')}{' '}
+                times on this package.
               </p>
-            </Card>
-          </div>
+            </div>
+          </section>
         </div>
+
+        {/* ============================================
+            BOARDING-PASS BOOKING CARD
+            ============================================ */}
+        <aside className="trip__aside" data-reveal="right" style={{ '--reveal-delay': '120ms' }}>
+          <div className="pass">
+            <div className="pass__top">
+              <span className="pass__label"><TicketIcon size={14} /> Boarding pass</span>
+              <span className="pass__code mono">{pkg.code}</span>
+            </div>
+
+            <div className="pass__route">
+              <div>
+                <small>From</small>
+                <strong>{pkg.from}</strong>
+              </div>
+              <span className="pass__route-line" aria-hidden="true" />
+              <div className="pass__route-to">
+                <small>To</small>
+                <strong>{pkg.to}</strong>
+              </div>
+            </div>
+
+            <dl className="pass__grid">
+              <div><dt>Duration</dt><dd>{pkg.days}D / {Math.max(pkg.days - 1, 0)}N</dd></div>
+              <div><dt>Fare / pp</dt><dd>{formatINR(pkg.price)}</dd></div>
+            </dl>
+
+            <div className="pass__travellers">
+              <span id="travellers-label">Travellers</span>
+              <div className="pass__stepper" role="group" aria-labelledby="travellers-label">
+                <button type="button" onClick={() => changeTravellers(-1)} disabled={travellers <= 1} aria-label="Remove a traveller">
+                  <MinusIcon size={16} />
+                </button>
+                <output aria-live="polite">{travellers}</output>
+                <button type="button" onClick={() => changeTravellers(1)} disabled={travellers >= pkg.groupSize.max} aria-label="Add a traveller">
+                  <PlusIcon size={16} />
+                </button>
+              </div>
+            </div>
+
+            <hr className="perforation pass__perf" />
+
+            <div className="pass__total">
+              <span>Total</span>
+              <strong><CountUp value={total} format={formatINR} duration={600} /></strong>
+            </div>
+
+            <Button
+              variant="primary"
+              size="lg"
+              fullWidth
+              onClick={() => notify('Demo only — bookings and UPI payments are not live yet.')}
+            >
+              Book this package
+            </Button>
+            <Button
+              as={Link}
+              to={`/group-request?destination=${encodeURIComponent(pkg.title)}`}
+              variant="outline"
+              fullWidth
+              icon={<GavelIcon size={16} />}
+            >
+              Get competing quotes instead
+            </Button>
+
+            <p className="pass__note">Free cancellation up to 7 days before departure.</p>
+          </div>
+        </aside>
       </div>
+
+      {/* ============================================
+          RELATED
+          ============================================ */}
+      {related.length > 0 && (
+        <section className="section trip__related">
+          <div className="container">
+            <div className="section__head">
+              <span className="eyebrow">You might also like</span>
+              <h2 className="section__title">More trips to <span className="accent-italic">explore</span></h2>
+            </div>
+            <div className="trip__related-grid">
+              {related.map((p, i) => <PackageCard key={p.id} pkg={p} revealDelay={i * 110} />)}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -1,232 +1,224 @@
 /* ============================================
-   01. PAGE SHELL
+   01. LAYOUT
    ============================================ */
-.group-request {
-  padding: var(--space-7) 0 var(--space-9);
-  background: var(--bg-base);
-}
-
-.group-request__inner {
+.req__layout {
   display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: var(--space-7);
+  grid-template-columns: 1fr 380px;
+  gap: var(--space-8);
   align-items: start;
 }
 
-/* ============================================
-   02. FORM HEADER
-   ============================================ */
-.group-request__header {
-  margin-bottom: var(--space-6);
-}
-
-.group-request__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
-  background: var(--bg-muted);
-  color: var(--color-primary);
-  font-size: 0.78rem;
-  font-weight: 700;
-  margin-bottom: var(--space-3);
-}
-
-.group-request__header h1 {
-  font-size: 2rem;
-  margin-bottom: var(--space-2);
-}
-
-.group-request__header p {
-  color: var(--text-secondary);
-}
-
-/* ============================================
-   03. FORM CARD
-   ============================================ */
-.group-request__form {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
+.req__form {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+  min-width: 0;
+}
+
+.req__header {
+  margin-bottom: var(--space-3);
+}
+
+.req__fieldset {
+  border: none;
+}
+
+.req__fieldset legend {
+  margin-bottom: 10px;
 }
 
 /* ============================================
-   04. FORM FIELDS
+   02. SIDEBAR
    ============================================ */
-.form-field {
+.req__aside {
+  position: sticky;
+  top: calc(var(--nav-h) + var(--space-5));
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: var(--space-4);
 }
 
-.form-field label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-primary);
+.req__steps {
+  padding: var(--space-5);
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
 }
 
-.form-field input,
-.form-field textarea {
-  padding: 12px 14px;
-  border: 1.5px solid var(--border-default);
-  border-radius: var(--radius-md);
-  background: var(--bg-base);
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  transition: border-color var(--transition-fast);
-}
-
-.form-field input:focus,
-.form-field textarea:focus {
-  outline: none;
-  border-color: var(--color-primary);
-}
-
-.form-field textarea {
-  resize: vertical;
-  font-family: var(--font-body);
-}
-
-/* ============================================
-   05. TRIP STYLE PILLS
-   ============================================ */
-.group-request__style-pills {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.group-request__pill {
-  padding: 8px 16px;
-  border-radius: var(--radius-full);
-  border: 1.5px solid var(--border-default);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  transition: all var(--transition-fast);
-}
-
-.group-request__pill:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
-.group-request__pill--active {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--text-on-primary);
-}
-
-/* ============================================
-   06. SIDEBAR STEPS
-   ============================================ */
-.group-request__sidebar {
-  position: sticky;
-  top: 96px;
-}
-
-.group-request__sidebar h3 {
-  font-size: 1.15rem;
+.req__steps h2 {
+  font-size: 1.6rem;
   margin-bottom: var(--space-4);
 }
 
-.group-request__steps {
+.req__steps ol {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-}
-
-.group-request__steps li {
-  display: flex;
   gap: var(--space-3);
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
 }
 
-.group-request__step-num {
+.req__steps li {
+  display: flex;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.req__step-num {
   flex-shrink: 0;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: var(--bg-muted);
-  color: var(--color-primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 0.8rem;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
 }
 
 /* ============================================
-   07. SUCCESS STATE
+   03. REQUEST TICKET (preview + success)
    ============================================ */
-.group-request-success {
+.req-ticket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--card-raised);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: 6px 6px 0 var(--coral);
+  width: 100%;
+}
+
+[data-theme="dark"] .req-ticket {
+  border-color: var(--line-strong);
+}
+
+.req-ticket__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.req-ticket__style {
+  padding: 4px 9px;
+  border-radius: var(--radius-xs);
+  background: var(--sun);
+  color: #0F2A2E;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.req-ticket__dest {
+  font-size: 2.1rem;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+
+.req-ticket__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3) var(--space-4);
+}
+
+.req-ticket__grid dt {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.req-ticket__grid dd {
+  margin-top: 2px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.req-ticket .perforation {
+  margin: 0 calc(var(--space-5) * -1);
+}
+
+.req-ticket__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.req-ticket__foot span {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.req-ticket__foot strong {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+/* ============================================
+   04. SUCCESS STATE
+   ============================================ */
+.req-success {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: var(--space-9) 0;
-  max-width: 540px;
+  gap: var(--space-3);
+  max-width: 640px;
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-8);
+}
+
+.req-success .page-lede {
   margin: 0 auto;
 }
 
-.group-request-success__icon {
-  color: var(--color-success);
-  margin-bottom: var(--space-5);
+.req-success__demo {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: var(--space-4);
 }
 
-.group-request-success h1 {
-  font-size: 2rem;
-  margin-bottom: var(--space-3);
+.req-success .req-ticket {
+  max-width: 440px;
+  text-align: left;
+  animation: modal-pop 420ms cubic-bezier(.2, .9, .3, 1.25);
 }
 
-.group-request-success p {
-  color: var(--text-secondary);
-  margin-bottom: var(--space-6);
-  line-height: 1.6;
-}
-
-.group-request-success__actions {
+.req-success__actions {
   display: flex;
   gap: var(--space-3);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--space-5);
 }
 
 /* ============================================
-   08. RESPONSIVE
+   05. RESPONSIVE
    ============================================ */
-@media (max-width: 900px) {
-  .group-request__inner {
+@media (max-width: 1024px) {
+  .req__layout {
     grid-template-columns: 1fr;
+    gap: var(--space-7);
   }
 
-  .group-request__sidebar {
+  .req__aside {
     position: static;
-  }
-
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .group-request-success__actions {
-    flex-direction: column;
-    width: 100%;
+    max-width: 520px;
   }
 }

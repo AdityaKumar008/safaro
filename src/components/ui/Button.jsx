@@ -8,12 +8,14 @@ import './Button.css';
 // ============================================
 export default function Button({
   children,
-  variant = 'primary', // primary | accent | outline | ghost
+  variant = 'primary', // primary | ink | accent | outline | ghost
   size = 'md', // sm | md | lg
   icon = null,
   iconPosition = 'left', // left | right
   fullWidth = false,
   as = 'button',
+  className = '',
+  type,
   ...props
 }) {
   const Tag = as;
@@ -22,13 +24,18 @@ export default function Button({
     `btn--${variant}`,
     `btn--${size}`,
     fullWidth ? 'btn--full' : '',
+    className,
   ].filter(Boolean).join(' ');
 
+  // Native <button>s default to type="submit", which made any Button
+  // inside a form submit it by accident. Default to "button" instead.
+  const typeProp = Tag === 'button' ? { type: type ?? 'button' } : {};
+
   return (
-    <Tag className={classes} {...props}>
-      {icon && iconPosition === 'left' && <span className="btn__icon">{icon}</span>}
-      <span>{children}</span>
-      {icon && iconPosition === 'right' && <span className="btn__icon">{icon}</span>}
+    <Tag className={classes} {...typeProp} {...props}>
+      {icon && iconPosition === 'left' && <span className="btn__icon" aria-hidden="true">{icon}</span>}
+      <span className="btn__label">{children}</span>
+      {icon && iconPosition === 'right' && <span className="btn__icon" aria-hidden="true">{icon}</span>}
     </Tag>
   );
 }

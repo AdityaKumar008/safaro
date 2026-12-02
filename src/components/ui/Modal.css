@@ -1,0 +1,46 @@
+/* ============================================
+   01. BACKDROP
+   ============================================ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgba(6, 22, 25, 0.55);
+  backdrop-filter: blur(4px);
+  animation: modal-fade 200ms var(--ease);
+}
+
+/* ============================================
+   02. PANEL
+   ============================================ */
+.modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: var(--card-raised);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: 8px 8px 0 var(--ink);
+  animation: modal-pop 320ms cubic-bezier(.2, .9, .3, 1.25);
+}
+
+[data-theme="dark"] .modal__panel {
+  border-color: var(--line-strong);
+  box-shadow: 8px 8px 0 var(--coral);
+}
+
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-pop {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}

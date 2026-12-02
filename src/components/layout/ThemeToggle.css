@@ -1,50 +1,186 @@
 /* ============================================
-   01. TOGGLE BUTTON
+   SKY SWITCH — day sky ↔ night sky
    ============================================ */
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  padding: 0;
+.sky-toggle {
+  --w: 68px;
+  --h: 32px;
+  --k: 24px;                                   /* knob size   */
+  --pad: 4px;
+  --travel: calc(var(--w) - var(--k) - var(--pad) * 2);
+
+  position: relative;
+  flex-shrink: 0;
+  width: var(--w);
+  height: var(--h);
   border-radius: var(--radius-full);
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, #4FB0E3 0%, #8FD3F2 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(8, 40, 70, 0.35),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: box-shadow var(--t-base), transform 200ms var(--ease);
 }
 
-/* ============================================
-   02. TRACK
-   ============================================ */
-.theme-toggle__track {
-  width: 52px;
-  height: 28px;
-  background: var(--bg-muted);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-full);
-  display: flex;
-  align-items: center;
-  padding: 2px;
-  transition: background-color var(--transition-base);
+.sky-toggle:hover {
+  box-shadow:
+    inset 0 2px 5px rgba(8, 40, 70, 0.35),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.35),
+    0 0 0 4px rgba(79, 176, 227, 0.22);
 }
 
-.theme-toggle__track--dark {
-  background: var(--color-primary-dark);
-  border-color: var(--color-primary);
+.sky-toggle:active {
+  transform: scale(0.96);
 }
 
-/* ============================================
-   03. THUMB
-   ============================================ */
-.theme-toggle__thumb {
-  width: 22px;
-  height: 22px;
+/* Night sky fades in over the day sky */
+.sky-toggle__night {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #08152F 0%, #1C2C58 100%);
+  opacity: 0;
+  transition: opacity 500ms var(--ease);
+}
+
+.sky-toggle--night:hover {
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.5),
+    0 0 0 4px rgba(157, 187, 227, 0.22);
+}
+
+.sky-toggle--night .sky-toggle__night {
+  opacity: 1;
+}
+
+/* ---------- Stars ---------- */
+.sky-toggle__stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(-40%);
+  transition: opacity 500ms var(--ease), transform 600ms var(--ease);
+}
+
+.sky-toggle--night .sky-toggle__stars {
+  opacity: 1;
+  transform: none;
+}
+
+.sky-toggle__stars i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
   border-radius: 50%;
-  background: var(--bg-surface);
-  color: var(--color-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-base), color var(--transition-base);
+  background: #FFFFFF;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.9);
+  animation: sky-twinkle 2.4s ease-in-out infinite;
 }
 
-.theme-toggle__track--dark .theme-toggle__thumb {
-  transform: translateX(24px);
-  color: var(--color-primary-light);
+.sky-toggle__stars i:nth-child(1) { left: 9px;  top: 8px; }
+.sky-toggle__stars i:nth-child(2) { left: 18px; top: 18px; width: 3px; height: 3px; animation-delay: .6s; }
+.sky-toggle__stars i:nth-child(3) { left: 26px; top: 7px; animation-delay: 1.1s; }
+.sky-toggle__stars i:nth-child(4) { left: 7px;  top: 22px; width: 1.5px; height: 1.5px; animation-delay: 1.6s; }
+.sky-toggle__stars i:nth-child(5) { left: 31px; top: 21px; width: 1.5px; height: 1.5px; animation-delay: .3s; }
+
+@keyframes sky-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.6); }
+}
+
+/* ---------- Clouds ---------- */
+.sky-toggle__clouds {
+  position: absolute;
+  right: -4px;
+  bottom: -6px;
+  z-index: 2;
+  width: 46px;
+  height: 24px;
+  transition: transform 550ms var(--ease), opacity 400ms var(--ease);
+  animation: sky-drift 6s ease-in-out infinite alternate;
+}
+
+.sky-toggle--night .sky-toggle__clouds {
+  transform: translateY(120%);
+  opacity: 0;
+}
+
+.sky-toggle__cloud {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 22% 78%, #FFFFFF 8px, transparent 8.5px),
+    radial-gradient(circle at 46% 58%, #FFFFFF 10px, transparent 10.5px),
+    radial-gradient(circle at 72% 70%, #FFFFFF 9px, transparent 9.5px),
+    radial-gradient(circle at 92% 90%, #FFFFFF 8px, transparent 8.5px);
+}
+
+.sky-toggle__cloud--back {
+  transform: translate(-6px, -5px);
+  opacity: 0.55;
+}
+
+@keyframes sky-drift {
+  from { translate: 0 0; }
+  to   { translate: -3px 0; }
+}
+
+/* ---------- Knob: sun → moon ---------- */
+.sky-toggle__knob {
+  position: absolute;
+  top: var(--pad);
+  left: var(--pad);
+  z-index: 3;
+  width: var(--k);
+  height: var(--k);
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 35% 32%, #FFE9A6 0%, #F7BF45 55%, #EC9A1E 100%);
+  box-shadow:
+    0 0 0 7px rgba(255, 255, 255, 0.2),
+    0 0 0 14px rgba(255, 255, 255, 0.12),
+    0 0 0 21px rgba(255, 255, 255, 0.07),
+    0 2px 5px rgba(0, 0, 0, 0.3),
+    inset -2px -3px 4px rgba(170, 90, 0, 0.35);
+  transition: transform 560ms cubic-bezier(.45, 1.55, .45, .85), box-shadow 500ms var(--ease);
+}
+
+/* a small "peek" toward the other side on hover */
+.sky-toggle:hover .sky-toggle__knob {
+  transform: translateX(3px);
+}
+
+.sky-toggle--night .sky-toggle__knob {
+  transform: translateX(var(--travel)) rotate(-25deg);
+  box-shadow:
+    0 0 0 7px rgba(255, 255, 255, 0.08),
+    0 0 0 14px rgba(255, 255, 255, 0.05),
+    0 0 0 21px rgba(255, 255, 255, 0.03),
+    0 2px 5px rgba(0, 0, 0, 0.5),
+    0 0 10px rgba(220, 228, 245, 0.35);
+}
+
+.sky-toggle--night:hover .sky-toggle__knob {
+  transform: translateX(calc(var(--travel) - 3px)) rotate(-25deg);
+}
+
+/* The moon slides in over the sun, craters and all */
+.sky-toggle__moon {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 64% 30%, #A8B2C3 2.6px, transparent 3.1px),
+    radial-gradient(circle at 34% 60%, #A8B2C3 3.6px, transparent 4.1px),
+    radial-gradient(circle at 70% 72%, #A8B2C3 2.1px, transparent 2.6px),
+    radial-gradient(circle at 32% 30%, #F6F8FC 0%, #D3DAE6 65%, #B9C3D3 100%);
+  box-shadow: inset -2px -3px 4px rgba(60, 72, 98, 0.35);
+  transform: translateX(110%);
+  transition: transform 560ms cubic-bezier(.45, 1.2, .45, 1);
+}
+
+.sky-toggle--night .sky-toggle__moon {
+  transform: none;
 }

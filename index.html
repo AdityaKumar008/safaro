@@ -4,8 +4,40 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Safaro — plan group trips together, compare agency proposals, and split costs fairly with friends." />
-  <title>Safaro — Group Trip Planning, Simplified</title>
+  <meta name="description" content="Safaro — India's travel marketplace. Compare curated packages from verified agencies, or post a custom trip request and let agencies bid for it." />
+  <meta name="theme-color" content="#F8F4ED" />
+  <title>Safaro — India's Travel Marketplace</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+  />
+
+  <!-- Apply the saved theme before first paint (avoids a light/dark flash) -->
+  <script>
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = window.localStorage.getItem('safaro-theme');
+        if (saved === 'light' || saved === 'dark') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      } catch (e) { /* storage blocked — fall back to light */ }
+      document.documentElement.setAttribute('data-theme', theme);
+
+      // Scroll-reveal starts hidden from the first paint (no flash),
+      // unless the visitor prefers reduced motion.
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('reveal-on');
+      }
+    })();
+  </script>
 </head>
 <body>
   <div id="root"></div>

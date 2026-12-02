@@ -2,11 +2,13 @@
 // 01. IMPORTS
 // ============================================
 import { useTheme } from '../../context/ThemeContext';
-import { SunIcon, MoonIcon } from '../icons';
 import './ThemeToggle.css';
 
 // ============================================
 // 02. COMPONENT
+// A tiny sky: day = blue sky, glowing sun and drifting clouds;
+// night = deep-blue sky, twinkling stars, and a cratered moon
+// that slides over the sun as the knob bounces across.
 // ============================================
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
@@ -14,15 +16,24 @@ export default function ThemeToggle() {
 
   return (
     <button
-      className="theme-toggle"
+      type="button"
+      className={`sky-toggle ${isDark ? 'sky-toggle--night' : ''}`}
       onClick={toggleTheme}
-      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      aria-pressed={isDark}
+      role="switch"
+      aria-checked={isDark}
+      aria-label="Dark mode"
+      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
     >
-      <span className={`theme-toggle__track ${isDark ? 'theme-toggle__track--dark' : ''}`}>
-        <span className="theme-toggle__thumb">
-          {isDark ? <MoonIcon size={13} /> : <SunIcon size={13} />}
-        </span>
+      <span className="sky-toggle__night" aria-hidden="true" />
+      <span className="sky-toggle__stars" aria-hidden="true">
+        <i /><i /><i /><i /><i />
+      </span>
+      <span className="sky-toggle__clouds" aria-hidden="true">
+        <span className="sky-toggle__cloud sky-toggle__cloud--back" />
+        <span className="sky-toggle__cloud" />
+      </span>
+      <span className="sky-toggle__knob" aria-hidden="true">
+        <span className="sky-toggle__moon" />
       </span>
     </button>
   );

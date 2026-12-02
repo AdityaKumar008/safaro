@@ -1,22 +1,111 @@
 /* ============================================
-   01. BASE BUTTON
+   01. BASE — soft, rounded buttons that lift on
+   hover, glow in their own colour, sweep a light
+   "shine" across, and press in on click.
    ============================================ */
 .btn {
+  --btn-bg: var(--card-raised);
+  --btn-fg: var(--ink);
+  --btn-border: transparent;
+  --btn-glow: 0 10px 24px -12px rgba(15, 42, 46, 0.45);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: 9px;
   font-family: var(--font-body);
   font-weight: 600;
-  border-radius: var(--radius-full);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
-    background-color var(--transition-fast), color var(--transition-fast),
-    border-color var(--transition-fast);
+  letter-spacing: -0.005em;
+  line-height: 1;
   white-space: nowrap;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 220ms cubic-bezier(.3, 1.4, .5, 1),
+    box-shadow var(--t-base),
+    background-color var(--t-fast),
+    border-color var(--t-fast),
+    color var(--t-fast);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Shine sweep */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.38) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 700ms var(--ease);
+  pointer-events: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--btn-glow);
+}
+
+.btn:hover::after {
+  transform: translateX(120%);
 }
 
 .btn:active {
-  transform: scale(0.97);
+  transform: translateY(0) scale(0.97);
+  box-shadow: var(--shadow-sm);
+  transition-duration: 80ms;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn:disabled::after {
+  display: none;
+}
+
+.btn__icon {
+  display: inline-flex;
+  align-items: center;
+  transition: transform var(--t-base);
+}
+
+/* Trailing arrows nudge forward on hover */
+.btn:hover .btn__icon:last-child:not(:first-child) {
+  transform: translateX(3px);
+}
+
+.btn__label {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ============================================
+   02. SIZES
+   ============================================ */
+.btn--sm {
+  font-size: 0.82rem;
+  padding: 9px 16px;
+}
+
+.btn--md {
+  font-size: 0.92rem;
+  padding: 12px 22px;
+}
+
+.btn--lg {
+  font-size: 1rem;
+  padding: 16px 28px;
 }
 
 .btn--full {
@@ -24,83 +113,87 @@
 }
 
 /* ============================================
-   02. SIZES
+   03. VARIANTS
    ============================================ */
-.btn--sm {
-  font-size: 0.8125rem;
-  padding: 8px 16px;
-}
 
-.btn--md {
-  font-size: 0.9375rem;
-  padding: 12px 24px;
-}
-
-.btn--lg {
-  font-size: 1.0625rem;
-  padding: 16px 32px;
-}
-
-/* ============================================
-   03. VARIANT — PRIMARY (deep pine teal)
-   ============================================ */
+/* Primary — sunset gradient */
 .btn--primary {
-  background: var(--color-primary);
-  color: var(--text-on-primary);
-  box-shadow: var(--shadow-sm);
+  --btn-bg: linear-gradient(115deg, #D24A1F 0%, #E8602A 100%);
+  --btn-fg: #FFFFFF;
+  --btn-glow: var(--shadow-glow);
+  text-shadow: 0 1px 1px rgba(120, 35, 8, 0.25);
 }
 
-.btn--primary:hover {
-  background: var(--color-primary-light);
-  box-shadow: var(--shadow-md);
+[data-theme="dark"] .btn--primary {
+  --btn-bg: linear-gradient(115deg, #FF7A4D 0%, #FF9A55 100%);
+  --btn-fg: var(--on-coral);
+  text-shadow: none;
 }
 
-/* ============================================
-   04. VARIANT — ACCENT (burnt orange, for key CTAs)
-   ============================================ */
+/* Ink — deep sea teal */
+.btn--ink {
+  --btn-bg: var(--grad-sea);
+  --btn-fg: var(--on-deep);
+  --btn-glow: 0 14px 30px -12px rgba(14, 90, 92, 0.7);
+}
+
+[data-theme="dark"] .btn--ink {
+  --btn-bg: var(--teal);
+  --btn-fg: var(--on-teal);
+  --btn-glow: 0 14px 30px -12px rgba(82, 199, 184, 0.55);
+}
+
+/* Accent — golden sun */
 .btn--accent {
-  background: var(--color-accent);
-  color: var(--text-on-accent);
-  box-shadow: var(--shadow-sm);
+  --btn-bg: var(--sun);
+  --btn-fg: #0F2A2E;
+  --btn-glow: 0 14px 30px -12px rgba(244, 177, 62, 0.75);
 }
 
-.btn--accent:hover {
-  background: var(--color-accent-light);
-  box-shadow: var(--shadow-md);
-}
-
-/* ============================================
-   05. VARIANT — OUTLINE
-   ============================================ */
+/* Outline — quiet, card-coloured */
 .btn--outline {
-  background: transparent;
-  color: var(--text-primary);
-  border: 1.5px solid var(--border-default);
+  --btn-bg: var(--card-raised);
+  --btn-fg: var(--ink);
+  --btn-border: var(--line-strong);
+}
+
+.btn--outline::after {
+  background: linear-gradient(105deg, transparent 30%, rgba(31, 145, 132, 0.12) 50%, transparent 70%);
 }
 
 .btn--outline:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-  background: var(--bg-muted);
+  --btn-border: var(--teal);
 }
 
-/* ============================================
-   06. VARIANT — GHOST
-   ============================================ */
+/* Ghost: no frame, just ink + underline sweep */
 .btn--ghost {
-  background: transparent;
-  color: var(--text-secondary);
+  --btn-bg: transparent;
+  box-shadow: none;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+.btn--ghost::after {
+  display: none;
+}
+
+.btn--ghost .btn__label {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  padding-bottom: 3px;
+  transition: background-size var(--t-base);
 }
 
 .btn--ghost:hover {
-  background: var(--bg-muted);
-  color: var(--text-primary);
+  transform: none;
+  box-shadow: none;
+  color: var(--coral-text);
 }
 
-/* ============================================
-   07. ICON SLOT
-   ============================================ */
-.btn__icon {
-  display: inline-flex;
-  align-items: center;
+.btn--ghost:hover .btn__label {
+  background-size: 100% 1.5px;
+}
+
+.btn--ghost:active {
+  transform: none;
+  box-shadow: none;
 }

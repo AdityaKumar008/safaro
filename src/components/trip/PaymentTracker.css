@@ -1,170 +1,240 @@
 /* ============================================
-   01. CONTAINER
+   01. SHELL
    ============================================ */
-.payment-tracker {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+.tracker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: var(--space-5);
-  box-shadow: var(--shadow-sm);
 }
 
-/* ============================================
-   02. HEADER
-   ============================================ */
-.payment-tracker__header {
+@media (max-width: 560px) {
+  .tracker {
+    padding: var(--space-5);
+  }
+}
+
+.tracker__header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: var(--space-5);
+  gap: var(--space-3);
+  flex-wrap: wrap;
 }
 
-.payment-tracker__title {
+.tracker__title {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  color: var(--color-primary);
+  gap: 10px;
+  color: var(--coral-text);
 }
 
-.payment-tracker__title h3 {
-  font-size: 1.1rem;
-  color: var(--text-primary);
+.tracker__title h3 {
+  font-size: 1.6rem;
+  color: var(--ink);
 }
 
 /* ============================================
-   03. AVATAR ROW — signature element
+   02. SEATS
    ============================================ */
-.payment-tracker__avatars {
-  display: flex;
-  gap: var(--space-4);
-  flex-wrap: wrap;
-  padding: var(--space-4) 0;
-  margin-bottom: var(--space-4);
+.tracker__seats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--space-3);
 }
 
-.payment-tracker__avatar-item {
+.tracker__seat {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--line);
+  background: var(--card-raised);
+  text-align: center;
 }
 
-.payment-tracker__member-name {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  font-weight: 500;
+.tracker__seat--pending {
+  border-style: dashed;
+  border-color: var(--sun);
+  background: transparent;
 }
 
-/* ============================================
-   04. PROGRESS BAR
-   ============================================ */
-.payment-tracker__bar-track {
-  width: 100%;
-  height: 10px;
-  background: var(--bg-muted);
-  border-radius: var(--radius-full);
-  overflow: hidden;
-  margin-bottom: var(--space-5);
+.tracker__seat-no {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
-.payment-tracker__bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-success));
-  border-radius: var(--radius-full);
-  transition: width 500ms ease;
-}
-
-/* ============================================
-   05. STATS ROW
-   ============================================ */
-.payment-tracker__stats {
-  display: flex;
-  gap: var(--space-6);
-  margin-bottom: var(--space-5);
-  flex-wrap: wrap;
-}
-
-.payment-tracker__stat {
-  display: flex;
-  flex-direction: column;
-}
-
-.payment-tracker__stat-value {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.payment-tracker__stat-label {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-/* ============================================
-   06. PENDING LIST
-   ============================================ */
-.payment-tracker__pending {
-  border-top: 1px solid var(--border-subtle);
-  padding-top: var(--space-4);
-}
-
-.payment-tracker__pending h4 {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-body);
+.tracker__seat-name {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--color-warning);
-  margin-bottom: var(--space-3);
 }
 
-.payment-tracker__pending ul {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.payment-tracker__pending li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 12px;
-  background: var(--bg-muted);
-  border-radius: var(--radius-md);
-  font-size: 0.875rem;
-}
-
-.payment-tracker__nudge-btn {
-  font-size: 0.78rem;
+.tracker__seat-name em,
+.tracker__pending em {
+  font-style: normal;
+  color: var(--coral-text);
   font-weight: 600;
-  color: var(--color-primary);
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-default);
-  transition: background-color var(--transition-fast);
 }
 
-.payment-tracker__nudge-btn:hover {
-  background: var(--color-primary);
-  color: var(--text-on-primary);
-  border-color: var(--color-primary);
+.tracker__seat-status {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.tracker__seat--pending .tracker__seat-status {
+  color: var(--warn);
 }
 
 /* ============================================
-   07. COMPLETE STATE
+   03. RAIL TRACK PROGRESS
    ============================================ */
-.payment-tracker__complete {
+.tracker__track {
+  position: relative;
+  height: 14px;
+  border-radius: var(--radius-full);
+  background:
+    repeating-linear-gradient(90deg, var(--line-strong) 0 2px, transparent 2px 14px),
+    var(--paper-deep);
+  margin: 6px 0;
+}
+
+.tracker__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 2px, transparent 2px 14px),
+    var(--grad-sunset);
+  transition: width 700ms var(--ease);
+}
+
+/* Fill and engine roll in from the start when the tracker appears */
+.reveal-on .tracker[data-revealed] .tracker__fill {
+  animation: track-fill 1300ms 300ms var(--ease) both;
+  transform-origin: left center;
+}
+
+@keyframes track-fill {
+  from { clip-path: inset(0 100% 0 0 round 999px); }
+  to   { clip-path: inset(0 0 0 0 round 999px); }
+}
+
+.tracker__engine {
+  position: absolute;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid var(--sun);
+  transform: translate(-50%, -50%);
+  transition: left 700ms var(--ease);
+}
+
+/* ============================================
+   04. STATS
+   ============================================ */
+.tracker__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.tracker__stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--line-strong);
+}
+
+.tracker__stat-value {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.05;
+}
+
+.tracker__stat-label {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 560px) {
+  .tracker__stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ============================================
+   05. PENDING LIST
+   ============================================ */
+.tracker__pending {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--warn-bg);
+}
+
+.tracker__pending h4 {
   display: flex;
   align-items: center;
   gap: 7px;
-  margin-top: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-success-bg);
-  color: var(--color-success);
-  border-radius: var(--radius-md);
-  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--warn);
+  margin-bottom: var(--space-3);
+}
+
+.tracker__pending li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 8px 0;
+  font-size: 0.9rem;
+}
+
+.tracker__pending li + li {
+  border-top: 1px dashed var(--line-strong);
+}
+
+.tracker__nudge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background-color var(--t-fast), color var(--t-fast);
+}
+
+.tracker__nudge:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.tracker__complete {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--ok-bg);
+  color: var(--ok);
+  font-weight: 600;
+  font-size: 0.9rem;
 }

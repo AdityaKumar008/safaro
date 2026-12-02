@@ -1,0 +1,67 @@
+.nf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-4);
+  min-height: 60vh;
+}
+
+.nf--standalone {
+  min-height: 100vh;
+}
+
+.nf__logo {
+  border-radius: var(--radius-sm);
+}
+
+.nf__ticket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 560px;
+  padding: var(--space-7) var(--space-6);
+  text-align: center;
+  background: var(--card);
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+
+.nf__code {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--coral-text);
+}
+
+.nf__big {
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 18vw, 9rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
+
+.nf__big em {
+  display: inline-block;
+  color: var(--sun);
+  transform: rotate(-8deg);
+}
+
+.nf__ticket h1 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+.nf__ticket p {
+  color: var(--ink-soft);
+}
+
+.nf__actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--space-3);
+}

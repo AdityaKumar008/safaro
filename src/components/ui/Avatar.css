@@ -1,15 +1,17 @@
 /* ============================================
-   01. BASE AVATAR
+   01. BASE
    ============================================ */
 .avatar {
   position: relative;
-  border-radius: 50%;
+  display: inline-flex;
   flex-shrink: 0;
-  border: 2px solid var(--bg-surface);
-  box-shadow: var(--shadow-sm);
-  transition: opacity var(--transition-base), filter var(--transition-base);
+  border-radius: 50%;
+  padding: 3px;
+  border: 2px solid transparent;
+  transition: border-color var(--t-base), transform var(--t-base);
 }
 
+.avatar__initials,
 .avatar__img {
   width: 100%;
   height: 100%;
@@ -18,44 +20,46 @@
 }
 
 .avatar__initials {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  font-weight: 700;
-  font-family: var(--font-body);
+  color: #FFFBF5;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 /* ============================================
-   02. PAYMENT STATUS STATES
+   02. PAYMENT STATUS RINGS
    ============================================ */
-.avatar--pending {
-  opacity: 0.45;
-  filter: grayscale(60%);
+.avatar--paid {
+  border-color: var(--teal-bright);
 }
 
-.avatar--paid {
-  opacity: 1;
-  filter: none;
-  border-color: var(--color-success);
+.avatar--pending {
+  border: 2px dashed var(--sun);
+}
+
+.avatar--pending .avatar__initials {
+  filter: grayscale(0.6);
+  opacity: 0.7;
 }
 
 .avatar__check {
   position: absolute;
-  bottom: -2px;
-  right: -2px;
-  width: 16px;
-  height: 16px;
-  background: var(--color-success);
-  color: #fff;
+  right: -3px;
+  bottom: -3px;
+  width: 38%;
+  height: 38%;
+  min-width: 16px;
+  min-height: 16px;
   border-radius: 50%;
-  font-size: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--bg-surface);
-  font-weight: 700;
+  background: var(--teal-bright);
+  color: #FFFFFF;
+  font-size: 0.62rem;
+  font-weight: 800;
+  border: 2px solid var(--card);
 }

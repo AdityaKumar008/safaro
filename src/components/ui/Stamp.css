@@ -1,0 +1,45 @@
+/* ============================================
+   RUBBER STAMP
+   ============================================ */
+.stamp {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stamp--coral { color: var(--coral-text); }
+.stamp--teal { color: var(--teal); }
+.stamp--ink { color: var(--ink); }
+.stamp--sun { color: var(--sun); }
+
+.stamp__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stamp--spin .stamp__ring {
+  animation: stamp-spin 24s linear infinite;
+}
+
+.stamp__text {
+  font-family: var(--font-mono);
+  font-size: 8.4px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: currentColor;
+}
+
+.stamp__center {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes stamp-spin {
+  to { transform: rotate(360deg); }
+}

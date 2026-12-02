@@ -4,98 +4,116 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Button from '../components/ui/Button';
+import {
+  AuthLayout,
+  BoardingPass,
+  RoleSwitch,
+  PasswordField,
+  AuthDoneModal,
+  validateEmail,
+} from '../components/auth/AuthParts';
 import { useAuth } from '../context/AuthContext';
-import { CompassIcon, MailIcon, LockIcon, UsersIcon, BuildingIcon } from '../components/icons';
-import './AuthPages.css';
+import { destinationImages } from '../data/mockData';
+import { MailIcon, ArrowRightIcon } from '../components/icons';
 
 // ============================================
-// 02. COMPONENT
+// 02. COMPONENT — STATIC login page
+// Validates the fields, shows a "Done" popup and puts a demo name in the
+// navbar. No request is made and nothing is stored.
 // ============================================
 export default function LoginPage() {
   const navigate = useNavigate();
-  const { login } = useAuth();
-  const [role, setRole] = useState('traveller'); // traveller | agency
+  const { demoSignIn } = useAuth();
+
+  const [role, setRole] = useState('traveller');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [errors, setErrors] = useState({});
+  const [done, setDone] = useState(null); // { name, role } after submit
 
   function handleSubmit(e) {
     e.preventDefault();
-    // Mock login — swap for real auth API later
-    login(role);
-    navigate(role === 'agency' ? '/agency-dashboard' : '/');
+    const found = {
+      email: validateEmail(email),
+      password: password ? undefined : 'Enter your password.',
+    };
+    setErrors(found);
+    if (found.email) return document.getElementById('login-email')?.focus();
+    if (found.password) return document.getElementById('login-password')?.focus();
+
+    // Demo sign-in: uses the sample name for the chosen role
+    const name = demoSignIn(role);
+    setDone({ name, role });
   }
 
+  function handleContinue() {
+    navigate(done?.role === 'agency' ? '/agency-dashboard' : '/');
+  }
+
+  const passenger = email.includes('@') ? email.split('@')[0] : email || 'Returning traveller';
+
   return (
-    <div className="auth-page">
-      <div className="auth-card">
-        <Link to="/" className="auth-card__logo">
-          <CompassIcon size={26} strokeWidth={2} />
-          <span>Safaro</span>
-        </Link>
+    <AuthLayout
+      image={destinationImages.ladakhFlags}
+      posterTitle={<>Welcome <span className="accent-italic">back.</span></>}
+      pass={<BoardingPass passenger={passenger} role={role} label="Returning pass" />}
+    >
+      <h1 className="auth__title">Log in</h1>
+      <p className="auth__subtitle">Pick up where you left off — your requests, quotes and bookings.</p>
 
-        <h1>Welcome back</h1>
-        <p className="auth-card__subtitle">Log in to manage your trips or agency listings.</p>
+      <RoleSwitch role={role} onChange={setRole} />
 
-        {/* Role switch */}
-        <div className="auth-role-switch">
-          <button
-            type="button"
-            className={`auth-role-switch__btn ${role === 'traveller' ? 'auth-role-switch__btn--active' : ''}`}
-            onClick={() => setRole('traveller')}
-          >
-            <UsersIcon size={16} />
-            Traveller
-          </button>
-          <button
-            type="button"
-            className={`auth-role-switch__btn ${role === 'agency' ? 'auth-role-switch__btn--active' : ''}`}
-            onClick={() => setRole('agency')}
-          >
-            <BuildingIcon size={16} />
-            Agency
-          </button>
+      <form className="auth__form" onSubmit={handleSubmit} noValidate>
+        <div className="field">
+          <label className="field__label" htmlFor="login-email">
+            <MailIcon size={14} /> Email
+          </label>
+          <input
+            id="login-email"
+            className="field__input"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
+            }}
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? 'login-email-error' : undefined}
+          />
+          {errors.email && <span className="field__error" id="login-email-error">{errors.email}</span>}
         </div>
 
-        <form onSubmit={handleSubmit} className="auth-form">
-          <div className="form-field">
-            <label htmlFor="email">
-              <MailIcon size={15} />
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
+        <PasswordField
+          id="login-password"
+          value={password}
+          onChange={(e) => {
+            setPassword(e.target.value);
+            if (errors.password) setErrors((p) => ({ ...p, password: undefined }));
+          }}
+          error={errors.password}
+          autoComplete="current-password"
+          placeholder="Your password"
+        />
 
-          <div className="form-field">
-            <label htmlFor="password">
-              <LockIcon size={15} />
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
+        <Button type="submit" variant="primary" size="lg" fullWidth icon={<ArrowRightIcon size={18} />} iconPosition="right">
+          Log in as {role === 'agency' ? 'agency' : 'traveller'}
+        </Button>
+      </form>
 
-          <Button type="submit" variant="primary" size="lg" fullWidth>
-            Log in as {role === 'traveller' ? 'Traveller' : 'Agency'}
-          </Button>
-        </form>
+      <p className="auth__switch">
+        New to Safaro? <Link to={`/signup${role === 'agency' ? '?role=agency' : ''}`}>Create an account</Link>
+      </p>
 
-        <p className="auth-card__footer">
-          Don't have an account? <Link to="/signup">Sign up</Link>
-        </p>
-      </div>
-    </div>
+      <AuthDoneModal
+        open={!!done}
+        name={done?.name}
+        role={done?.role}
+        heading="Done! You’re logged in."
+        onContinue={handleContinue}
+      />
+    </AuthLayout>
   );
 }
