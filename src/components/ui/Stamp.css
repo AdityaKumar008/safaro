@@ -9,10 +9,10 @@
   flex-shrink: 0;
 }
 
-.stamp--coral { color: var(--coral-text); }
-.stamp--teal { color: var(--teal); }
+.stamp--brand { color: var(--brand-text); }
+.stamp--ocean { color: var(--ocean); }
 .stamp--ink { color: var(--ink); }
-.stamp--sun { color: var(--sun); }
+.stamp--sky { color: var(--sky); }
 
 .stamp__ring {
   position: absolute;
@@ -26,7 +26,7 @@
 }
 
 .stamp__text {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 8.4px;
   font-weight: 600;
   letter-spacing: 0.08em;

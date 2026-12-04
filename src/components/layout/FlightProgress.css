@@ -1,0 +1,42 @@
+/* ============================================
+   FLIGHT PROGRESS — dotted route + plane at the
+   bottom edge of the navbar (driven by --p, 0…1)
+   ============================================ */
+.flight {
+  --p: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--line-strong) 1px, transparent 1.4px) 0 50% / 8px 2px repeat-x;
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+}
+
+.flight--airborne {
+  opacity: 1;
+}
+
+.flight__trail {
+  position: absolute;
+  inset: 0;
+  background: var(--grad-brand);
+  transform: scaleX(var(--p));
+  transform-origin: left center;
+}
+
+.flight__plane {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--p) * 100%);
+  display: flex;
+  color: var(--brand);
+  transform: translate(-60%, -50%) rotate(-4deg);
+  filter: drop-shadow(0 2px 3px rgba(12, 39, 83, 0.25));
+}
+
+[data-theme="dark"] .flight__plane {
+  color: var(--brand-bright);
+}

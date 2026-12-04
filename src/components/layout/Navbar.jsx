@@ -7,6 +7,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import ThemeToggle from './ThemeToggle';
 import Logo from './Logo';
+import FlightProgress from './FlightProgress';
 import Button from '../ui/Button';
 import Avatar from '../ui/Avatar';
 import { MenuIcon, CloseIcon, LogOutIcon } from '../icons';
@@ -59,7 +60,7 @@ export default function Navbar() {
       <div className="container navbar__inner">
         {/* Logo */}
         <Link to="/" className="navbar__logo" onClick={closeMenu} aria-label="Safaro home">
-          <Logo size={34} />
+          <Logo size={42} />
         </Link>
 
         {/* Desktop links */}
@@ -152,6 +153,7 @@ export default function Navbar() {
           )}
         </div>
       )}
+      <FlightProgress />
     </header>
   );
 }

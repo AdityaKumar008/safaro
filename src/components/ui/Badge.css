@@ -5,7 +5,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -43,18 +43,18 @@
 }
 
 .badge--primary {
-  background: var(--coral);
-  color: var(--on-coral);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 .badge--accent {
-  background: var(--sun);
-  color: #0F2A2E;
+  background: var(--sky);
+  color: #0C2753;
 }
 
-.badge--teal {
-  background: var(--teal-soft);
-  color: var(--teal);
+.badge--ocean {
+  background: var(--ocean-soft);
+  color: var(--ocean);
 }
 
 .badge--success {

@@ -6,8 +6,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 251, 245, 0.85);
+  color: rgba(245, 252, 255, 0.85);
   background:
-    radial-gradient(circle at 70% 30%, var(--sun) 0 18%, transparent 19%),
-    linear-gradient(160deg, var(--coral) 0%, var(--dusk) 100%);
+    radial-gradient(circle at 70% 30%, var(--sky) 0 18%, transparent 19%),
+    linear-gradient(160deg, var(--brand) 0%, var(--ocean) 100%);
 }

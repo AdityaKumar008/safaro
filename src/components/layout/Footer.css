@@ -3,36 +3,46 @@
    ============================================ */
 .footer {
   --f-bg: var(--deep);
-  --f-ink: #F2F7F5;
-  --f-soft: rgba(242, 247, 245, 0.66);
-  --f-line: rgba(242, 247, 245, 0.14);
+  --f-ink: #EAF8FF;
+  --f-soft: rgba(234, 248, 255, 0.7);
+  --f-line: rgba(234, 248, 255, 0.14);
 
   position: relative;
   margin-top: var(--space-8);
   padding: var(--space-8) 0 var(--space-5);
-  background: var(--f-bg);
+  background:
+    radial-gradient(ellipse 60% 70% at 85% 0%, rgba(8, 129, 137, 0.35), transparent 70%),
+    var(--f-bg);
   color: var(--f-ink);
   overflow: hidden;
 }
 
 [data-theme="dark"] .footer {
-  --f-bg: #04100F;
+  --f-bg: #030A18;
   border-top: 1px solid var(--line);
 }
 
-/* Perforated top edge, like a torn ticket */
+/* A bank of clouds where the sky meets the night band */
 .footer::before {
   content: '';
   position: absolute;
-  top: -9px;
+  top: -1px;
   left: 0;
   right: 0;
-  height: 18px;
-  background: radial-gradient(circle at 10px 0, var(--paper) 9px, transparent 9.5px) 0 0 / 20px 18px repeat-x;
+  height: 44px;
+  background: var(--paper);
+  -webkit-mask: var(--cloud-edge) 0 0 / 480px 44px repeat-x;
+  mask: var(--cloud-edge) 0 0 / 480px 44px repeat-x;
 }
 
-.footer .logo {
+.footer .logo,
+.footer .logo__word,
+.footer .logo__tagline {
   color: var(--f-ink);
+}
+
+.footer .logo__tagline {
+  opacity: 0.8;
 }
 
 /* ============================================
@@ -71,8 +81,8 @@
 }
 
 .footer__mail:hover {
-  border-color: var(--sun);
-  color: var(--sun);
+  border-color: var(--sky);
+  color: var(--sky);
 }
 
 .footer__cols {
@@ -89,12 +99,12 @@
 }
 
 .footer__col-title {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--sun);
+  color: var(--sky);
   margin-bottom: 6px;
 }
 
@@ -110,23 +120,49 @@
 }
 
 /* ============================================
-   03. GIANT WORDMARK
+   03. GIANT WORDMARK — the logo lettering; letters lift
+   one after another when you hover the band
    ============================================ */
 .footer__wordmark {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
   margin-top: var(--space-7);
   font-family: var(--font-display);
-  font-size: clamp(5rem, 22vw, 17rem);
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(242, 247, 245, 0.22);
+  font-weight: 300;
+  font-size: clamp(4rem, 17vw, 13rem);
+  line-height: 0.9;
+  color: rgba(234, 248, 255, 0.1);
   user-select: none;
   white-space: nowrap;
 }
 
-.footer__wordmark span {
-  color: var(--coral-text);
-  -webkit-text-stroke: 0;
+.footer__wordmark > span {
+  display: inline-flex;
+  transition: transform 600ms cubic-bezier(.3, 1.5, .5, 1), color 400ms var(--ease);
+  transition-delay: calc(var(--i) * 60ms);
+}
+
+.footer__wordmark > span.is-o {
+  color: rgba(62, 207, 207, 0.32);
+}
+
+.footer__wordmark:hover > span {
+  transform: translateY(-14px);
+  color: rgba(234, 248, 255, 0.22);
+}
+
+.footer__wordmark:hover > span.is-o {
+  color: rgba(62, 207, 207, 0.6);
+}
+
+.footer__a {
+  width: 0.66em;
+  height: 0.7em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  overflow: visible;
 }
 
 /* ============================================
@@ -139,10 +175,10 @@
   flex-wrap: wrap;
   margin-top: var(--space-5);
   padding-top: var(--space-4);
-  border-top: 1px dashed var(--f-line);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  border-top: 1px solid var(--f-line);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--f-soft);
 }

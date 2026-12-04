@@ -8,7 +8,7 @@ import './Avatar.css';
 // 02. HELPERS
 // ============================================
 // Deterministic colour pick from the brand palette
-const PALETTE = ['#D24A1F', '#0E5A5C', '#2D4A6B', '#A8661A', '#1A7F73', '#7D4B78'];
+const PALETTE = ['#14446D', '#088189', '#2E5C9A', '#0C2753', '#1F7A8C', '#5B4B9A'];
 function colorForName(name = '') {
   const sum = name.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
   return PALETTE[sum % PALETTE.length];

@@ -1,76 +1,79 @@
 /* ============================================
-   SAFARO DESIGN SYSTEM — "Teal & Sunset"
-   Sand-white surfaces, deep sea-teal ink, a warm
-   sunset-coral accent and golden-sun highlights.
-   Ticket-stub shapes and mono "printed" details.
+   SAFARO DESIGN SYSTEM — "Sky & Ocean"
+   Taken from the Safaro logo: a clear sky-blue
+   background, deep navy ink, and the navy → teal
+   gradient of the S-road and the infinity loop.
+   Tagline: Journeys. Connected. Limitless.
    Fonts are loaded in index.html.
    ============================================ */
 
 /* ============================================
-   01. DESIGN TOKENS — LIGHT ("Golden hour")
+   01. DESIGN TOKENS — LIGHT ("Clear sky")
    ============================================ */
 :root {
   color-scheme: light;
 
-  /* Surfaces */
-  --paper: #F8F4ED;
-  --paper-deep: #EFE7DA;
-  --card: #FFFDF9;
+  /* Surfaces — the logo's sky blue, softened for long pages */
+  --sky: #C5F3FF;            /* exact logo background */
+  --paper: #EBF9FE;
+  --paper-deep: #D6F2FC;
+  --card: #FFFFFF;
   --card-raised: #FFFFFF;
 
-  /* Ink (text) — deep sea teal instead of black */
-  --ink: #0F2A2E;
-  --ink-soft: #3C5659;
-  --ink-muted: #6A8285;
-  --on-ink: #F8F4ED;
+  /* Ink (text) — the logo's deep navy */
+  --ink: #0C2753;
+  --ink-soft: #34507A;
+  --ink-muted: #56708F;
+  --on-ink: #F2FBFF;
 
-  /* Deep panels (footer, departure board, hero overlays) */
-  --deep: #0B2E33;
-  --deep-2: #0F3B41;
-  --on-deep: #F2F7F5;
-  --on-deep-soft: rgba(242, 247, 245, 0.68);
+  /* Deep panels (footer, departure board) */
+  --deep: #0C2753;
+  --deep-2: #123A6B;
+  --on-deep: #EAF8FF;
+  --on-deep-soft: rgba(234, 248, 255, 0.72);
 
   /* Lines */
-  --line: rgba(15, 42, 46, 0.12);
-  --line-strong: rgba(15, 42, 46, 0.26);
+  --line: rgba(12, 39, 83, 0.12);
+  --line-strong: rgba(12, 39, 83, 0.26);
 
   /* Brand */
-  --coral: #E85A2E;          /* sunset — backgrounds, big accents */
-  --coral-deep: #C9461C;     /* hover / pressed */
-  --coral-text: #BC4219;     /* small text on light surfaces (AA) */
-  --on-coral: #FFFFFF;
-  --sun: #F4B13E;            /* golden sun */
-  --sun-soft: #FBE6BC;
-  --teal: #0E5A5C;           /* deep sea */
-  --teal-bright: #1F9184;    /* sea green */
-  --teal-soft: #D6ECE7;
-  --on-teal: #FFFFFF;
-  --dusk: #2D4A6B;           /* twilight blue */
+  --brand: #088189;          /* teal of the infinity loop — main accent (AA with white text) */
+  --brand-deep: #07737B;     /* hover / pressed */
+  --brand-text: #066E76;     /* small teal text on light surfaces (AA) */
+  --brand-bright: #1FB5B8;
+  --on-brand: #FFFFFF;
+  --ocean: #14446D;          /* mid navy-blue — selected / active states */
+  --ocean-soft: #D4ECFA;
+  --on-ocean: #FFFFFF;
+  --sky-soft: #CFF2FF;       /* highlight notes */
+  --star: #E39B17;           /* rating stars, "pending" */
 
-  /* Signature gradients */
-  --grad-sunset: linear-gradient(115deg, #E85A2E 0%, #F27A36 45%, #F4B13E 100%);
-  --grad-sea: linear-gradient(140deg, #0E5A5C 0%, #0B2E33 100%);
-  --grad-accent-text: linear-gradient(100deg, #C9461C 0%, #E85A2E 55%, #EE7F2C 100%);
+  /* Signature gradients — the S-road fading into the loop */
+  --grad-brand: linear-gradient(115deg, #0C2753 0%, #14446D 42%, #0A8F98 100%);
+  --grad-deep: linear-gradient(150deg, #123A6B 0%, #0C2753 100%);
+  --grad-sky: linear-gradient(180deg, #C5F3FF 0%, #DDF7FF 55%, #EBF9FE 100%);
+  --grad-accent-text: linear-gradient(100deg, #14446D 0%, #0A8F98 65%, #17A9AE 100%);
 
   /* Status */
-  --ok: #217A5C;
-  --ok-bg: #D9EEE5;
-  --warn: #965A0C;
-  --warn-bg: #FBEBCB;
+  --ok: #137A55;
+  --ok-bg: #D3F1E4;
+  --warn: #8A560B;
+  --warn-bg: #FDEFD2;
   --bad: #B23A26;
-  --bad-bg: #F8DED6;
+  --bad-bg: #FBE1DA;
 
-  /* Shadows (teal-tinted, soft) */
-  --shadow-sm: 0 1px 2px rgba(15, 42, 46, 0.08);
-  --shadow-md: 0 8px 22px -8px rgba(15, 42, 46, 0.2);
-  --shadow-lg: 0 26px 50px -20px rgba(15, 42, 46, 0.34);
-  --shadow-glow: 0 14px 34px -12px rgba(232, 90, 46, 0.55);
-  --ring: 0 0 0 3px rgba(232, 90, 46, 0.25);
+  /* Shadows (navy-tinted, soft) */
+  --shadow-sm: 0 1px 2px rgba(12, 39, 83, 0.08);
+  --shadow-md: 0 10px 24px -10px rgba(12, 39, 83, 0.22);
+  --shadow-lg: 0 28px 54px -22px rgba(12, 39, 83, 0.36);
+  --shadow-glow: 0 14px 34px -12px rgba(10, 143, 152, 0.55);
+  --ring: 0 0 0 3px rgba(10, 143, 152, 0.28);
 
-  /* Type */
-  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-  --font-body: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  /* Type — geometric sans like the logo wordmark */
+  --font-display: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-label: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;  /* spaced caps, like the logo tagline */
+  --font-code: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;   /* departure board only */
 
   /* Radius */
   --radius-xs: 6px;
@@ -99,64 +102,63 @@
   /* Layout */
   --nav-h: 72px;
 
-  /* Paper grain (very subtle) */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.16 0 0 0 0 0.18 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Cloud bank edge (used as a mask so it takes any colour) */
+  --cloud-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='44' viewBox='0 0 480 44'%3E%3Crect width='480' height='6'/%3E%3Ccircle cx='22' cy='2' r='20'/%3E%3Ccircle cx='58' cy='6' r='26'/%3E%3Ccircle cx='98' cy='0' r='17'/%3E%3Ccircle cx='134' cy='5' r='28'/%3E%3Ccircle cx='176' cy='0' r='15'/%3E%3Ccircle cx='210' cy='7' r='24'/%3E%3Ccircle cx='252' cy='1' r='19'/%3E%3Ccircle cx='292' cy='6' r='29'/%3E%3Ccircle cx='334' cy='0' r='16'/%3E%3Ccircle cx='368' cy='4' r='24'/%3E%3Ccircle cx='408' cy='1' r='18'/%3E%3Ccircle cx='446' cy='6' r='26'/%3E%3Ccircle cx='480' cy='2' r='20'/%3E%3Ccircle cx='0' cy='2' r='20'/%3E%3C/svg%3E");
 }
 
 /* ============================================
-   02. DESIGN TOKENS — DARK ("Night sea")
+   02. DESIGN TOKENS — DARK ("Night flight")
    ============================================ */
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --paper: #0A1A1D;
-  --paper-deep: #0E2226;
-  --card: #11272B;
-  --card-raised: #173136;
+  --sky: #A6EAFA;
+  --paper: #061226;
+  --paper-deep: #0A1A35;
+  --card: #0D2142;
+  --card-raised: #122A50;
 
-  --ink: #EAF2EF;
-  --ink-soft: #B3C6C3;
-  --ink-muted: #7E9794;
-  --on-ink: #0A1A1D;
+  --ink: #E8F5FF;
+  --ink-soft: #A9C3E0;
+  --ink-muted: #7E98BA;
+  --on-ink: #061226;
 
-  --deep: #061316;
-  --deep-2: #0C2226;
-  --on-deep: #EAF2EF;
-  --on-deep-soft: rgba(234, 242, 239, 0.66);
+  --deep: #030B19;
+  --deep-2: #0A1A35;
+  --on-deep: #E8F5FF;
+  --on-deep-soft: rgba(232, 245, 255, 0.68);
 
-  --line: rgba(234, 242, 239, 0.1);
-  --line-strong: rgba(234, 242, 239, 0.22);
+  --line: rgba(232, 245, 255, 0.1);
+  --line-strong: rgba(232, 245, 255, 0.22);
 
-  --coral: #FF7A4D;
-  --coral-deep: #FF9670;
-  --coral-text: #FF8C62;
-  --on-coral: #1B0D07;
-  --sun: #F7BE55;
-  --sun-soft: #3B2D12;
-  --teal: #52C7B8;
-  --teal-bright: #52C7B8;
-  --teal-soft: #113A37;
-  --on-teal: #06201E;
-  --dusk: #9DBBE3;
+  --brand: #3ECFCF;
+  --brand-deep: #6ADCDC;
+  --brand-text: #5FD8D8;
+  --brand-bright: #3ECFCF;
+  --on-brand: #04211F;
+  --ocean: #8CD4F5;
+  --ocean-soft: #0F2F4F;
+  --on-ocean: #061226;
+  --sky-soft: #0F2B47;
+  --star: #F5BE4E;
 
-  --grad-sunset: linear-gradient(115deg, #FF7A4D 0%, #FF9445 45%, #F7BE55 100%);
-  --grad-sea: linear-gradient(140deg, #123F43 0%, #061316 100%);
-  --grad-accent-text: linear-gradient(100deg, #FF7A4D 0%, #FF9445 50%, #F7BE55 100%);
+  --grad-brand: linear-gradient(115deg, #1D5494 0%, #167E9E 48%, #3ECFCF 100%);
+  --grad-deep: linear-gradient(150deg, #0F2A52 0%, #030B19 100%);
+  --grad-sky: linear-gradient(180deg, #0B2448 0%, #081A36 55%, #061226 100%);
+  --grad-accent-text: linear-gradient(100deg, #8CD4F5 0%, #3ECFCF 60%, #86F0E2 100%);
 
   --ok: #6FD3A5;
   --ok-bg: #12332A;
-  --warn: #F7BE55;
+  --warn: #F5BE4E;
   --warn-bg: #382A10;
   --bad: #FF8C78;
   --bad-bg: #3A1A15;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 8px 20px -8px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 26px 54px -18px rgba(0, 0, 0, 0.75);
-  --shadow-glow: 0 14px 34px -12px rgba(255, 122, 77, 0.5);
-  --ring: 0 0 0 3px rgba(255, 122, 77, 0.32);
-
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.95 0 0 0 0 0.85 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --shadow-md: 0 10px 22px -8px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 28px 56px -18px rgba(0, 0, 0, 0.75);
+  --shadow-glow: 0 14px 34px -12px rgba(62, 207, 207, 0.45);
+  --ring: 0 0 0 3px rgba(62, 207, 207, 0.32);
 }
 
 /* ============================================
@@ -180,7 +182,6 @@ body {
   font-size: 16px;
   line-height: 1.55;
   background-color: var(--paper);
-  background-image: var(--grain);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -191,9 +192,9 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -236,15 +237,15 @@ ul, ol {
 }
 
 ::selection {
-  background: var(--sun);
-  color: #0F2A2E;
+  background: var(--sky);
+  color: #0C2753;
 }
 
 /* ============================================
    04. ACCESSIBILITY
    ============================================ */
 :focus-visible {
-  outline: 2px solid var(--coral);
+  outline: 2px solid var(--brand);
   outline-offset: 3px;
   border-radius: var(--radius-xs);
 }
@@ -341,10 +342,10 @@ ul, ol {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -361,23 +362,24 @@ ul, ol {
   display: none;
 }
 
-.eyebrow--coral {
-  color: var(--coral-text);
+.eyebrow--brand {
+  color: var(--brand-text);
 }
 
 .mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
 }
 
-/* Italic serif accent inside headings — sunset gradient ink */
+/* Highlighted words in headings — navy → teal, like the logo's S → O */
 .accent-italic {
-  font-style: italic;
-  color: var(--coral-text);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--brand-text);
   background: var(--grad-accent-text);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  padding-right: 0.08em; /* keeps the italic overhang from being clipped */
+  padding-right: 0.04em;
 }
 
 .page-title {
@@ -440,16 +442,16 @@ ul, ol {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
 
 .field__label svg {
-  color: var(--coral-text);
+  color: var(--brand-text);
 }
 
 .field__control {
@@ -482,7 +484,7 @@ ul, ol {
 
 .field__input:focus {
   outline: none;
-  border-color: var(--coral);
+  border-color: var(--brand);
   box-shadow: var(--ring);
 }
 
@@ -499,7 +501,7 @@ textarea.field__input {
 
 select.field__input {
   padding-right: 40px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236A8285' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2356708F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
   cursor: pointer;
@@ -560,7 +562,7 @@ select.field__input {
 }
 
 .chip:hover {
-  border-color: var(--teal);
+  border-color: var(--ocean);
   color: var(--ink);
   transform: translateY(-1px);
 }
@@ -571,10 +573,10 @@ select.field__input {
 
 .chip[aria-pressed="true"],
 .chip--active {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: var(--on-teal);
-  box-shadow: 0 6px 14px -8px var(--teal);
+  background: var(--ocean);
+  border-color: var(--ocean);
+  color: var(--on-ocean);
+  box-shadow: 0 6px 14px -8px var(--ocean);
 }
 
 /* ============================================

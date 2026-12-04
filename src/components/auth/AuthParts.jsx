@@ -9,6 +9,7 @@ import Modal from '../ui/Modal';
 import Stamp from '../ui/Stamp';
 import Button from '../ui/Button';
 import SmartImage from '../ui/SmartImage';
+import FlightLoop from '../ui/FlightLoop';
 import {
   UsersIcon,
   BuildingIcon,
@@ -30,6 +31,7 @@ export function AuthLayout({ image, posterTitle, pass, children }) {
       <aside className="auth__poster" aria-hidden="true">
         <SmartImage src={image} alt="" className="auth__poster-img" eager />
         <div className="auth__poster-shade" />
+        <FlightLoop tone="light" duration={18} className="auth__poster-loop" />
         <div className="auth__poster-content">
           <h2 className="auth__poster-title" data-reveal>{posterTitle}</h2>
           <div data-reveal style={{ '--reveal-delay': '160ms' }}>{pass}</div>
@@ -40,7 +42,7 @@ export function AuthLayout({ image, posterTitle, pass, children }) {
       <section className="auth__panel">
         <div className="auth__card" data-reveal style={{ '--reveal-delay': '80ms' }}>
           <Link to="/" className="auth__logo" aria-label="Safaro home">
-            <Logo size={34} />
+            <Logo size={42} />
           </Link>
           {children}
         </div>
@@ -159,7 +161,7 @@ export function AuthDoneModal({ open, name, role, heading, onContinue }) {
   return (
     <Modal open={open} onClose={onContinue} labelledBy="auth-done-title" describedBy="auth-done-desc">
       <div className="auth-done">
-        <Stamp size={118} tone="teal" text="DONE • WELCOME ABOARD • SAFARO • ">
+        <Stamp size={118} tone="ocean" text="DONE • WELCOME ABOARD • SAFARO • ">
           <CheckCircleIcon size={34} />
         </Stamp>
         <h2 id="auth-done-title">{heading}</h2>

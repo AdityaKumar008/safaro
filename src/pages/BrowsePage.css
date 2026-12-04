@@ -3,7 +3,7 @@
    ============================================ */
 .browse__header {
   padding: var(--space-7) 0 var(--space-6);
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 
 [data-theme="dark"] .browse__header {
@@ -18,9 +18,10 @@
   margin-top: var(--space-5);
   padding: 4px 8px 4px 18px;
   background: var(--card-raised);
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-full);
   color: var(--ink-muted);
+  box-shadow: var(--shadow-md);
   transition: box-shadow var(--t-fast);
 }
 
@@ -115,9 +116,9 @@
   height: 20px;
   padding: 0 6px;
   border-radius: var(--radius-full);
-  background: var(--coral);
-  color: var(--on-coral);
-  font-family: var(--font-mono);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-family: var(--font-label);
   font-size: 0.7rem;
   font-weight: 600;
 }
@@ -125,7 +126,7 @@
 .filters__reset {
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--coral-text);
+  color: var(--brand-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -190,7 +191,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -229,10 +230,10 @@
 
 .browse__empty-stamp {
   padding: 8px 14px;
-  border: 2.5px solid var(--coral);
+  border: 2.5px solid var(--brand);
   border-radius: var(--radius-xs);
-  color: var(--coral-text);
-  font-family: var(--font-mono);
+  color: var(--brand-text);
+  font-family: var(--font-label);
   font-weight: 600;
   font-size: 0.8rem;
   letter-spacing: 0.2em;

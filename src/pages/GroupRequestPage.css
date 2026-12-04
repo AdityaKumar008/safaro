@@ -72,7 +72,7 @@
   justify-content: center;
   background: var(--ink);
   color: var(--on-ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.72rem;
   font-weight: 600;
 }
@@ -87,9 +87,9 @@
   gap: var(--space-4);
   padding: var(--space-5);
   background: var(--card-raised);
-  border: 1.5px solid var(--ink);
-  border-radius: var(--radius-lg);
-  box-shadow: 6px 6px 0 var(--coral);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
   width: 100%;
 }
 
@@ -109,9 +109,9 @@
 .req-ticket__style {
   padding: 4px 9px;
   border-radius: var(--radius-xs);
-  background: var(--sun);
-  color: #0F2A2E;
-  font-family: var(--font-mono);
+  background: var(--sky);
+  color: #0C2753;
+  font-family: var(--font-label);
   font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -131,7 +131,7 @@
 }
 
 .req-ticket__grid dt {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.6rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -155,7 +155,7 @@
 }
 
 .req-ticket__foot span {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.66rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;

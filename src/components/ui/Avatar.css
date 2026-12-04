@@ -23,8 +23,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #FFFBF5;
-  font-family: var(--font-mono);
+  color: #F5FCFF;
+  font-family: var(--font-label);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -33,11 +33,11 @@
    02. PAYMENT STATUS RINGS
    ============================================ */
 .avatar--paid {
-  border-color: var(--teal-bright);
+  border-color: var(--brand-bright);
 }
 
 .avatar--pending {
-  border: 2px dashed var(--sun);
+  border: 2px dashed var(--star);
 }
 
 .avatar--pending .avatar__initials {
@@ -57,7 +57,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--teal-bright);
+  background: var(--brand-bright);
   color: #FFFFFF;
   font-size: 0.62rem;
   font-weight: 800;

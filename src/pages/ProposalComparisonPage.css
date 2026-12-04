@@ -25,7 +25,7 @@
 }
 
 .compare__summary svg {
-  color: var(--coral-text);
+  color: var(--brand-text);
 }
 
 /* ============================================
@@ -34,9 +34,10 @@
 .compare__table-wrap {
   margin: var(--space-6) 0 var(--space-7);
   overflow-x: auto;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--card);
+  box-shadow: var(--shadow-md);
 }
 
 [data-theme="dark"] .compare__table-wrap {
@@ -58,7 +59,7 @@
 }
 
 .compare__table thead th {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -76,29 +77,29 @@
 }
 
 .compare__table tr.is-selected {
-  background: var(--sun-soft);
+  background: var(--sky-soft);
 }
 
 .compare__table .is-best {
-  color: var(--coral-text);
+  color: var(--brand-text);
   font-weight: 700;
 }
 
 .compare__table .is-over {
   color: var(--bad);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.82rem;
 }
 
 .compare__table .is-under {
   color: var(--ok);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.82rem;
 }
 
 .compare__star {
-  fill: var(--sun);
-  stroke: var(--sun);
+  fill: var(--star);
+  stroke: var(--star);
   vertical-align: -2px;
 }
 
@@ -156,7 +157,7 @@
   font-size: 0.66rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--sun);
+  color: var(--sky);
 }
 
 .compare__bar strong {

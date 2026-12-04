@@ -23,7 +23,7 @@ export default function NotFoundPage({
     <div className={`nf ${standalone ? 'nf--standalone' : ''}`}>
       {standalone && (
         <Link to="/" className="nf__logo" aria-label="Safaro home">
-          <Logo size={34} />
+          <Logo size={42} />
         </Link>
       )}
       <div className="nf__ticket" data-reveal="zoom">

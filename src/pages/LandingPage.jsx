@@ -10,6 +10,7 @@ import SmartImage from '../components/ui/SmartImage';
 import PackageCard from '../components/trip/PackageCard';
 import DepartureBoard from '../components/trip/DepartureBoard';
 import CountUp, { CountUpText } from '../components/ui/CountUp';
+import FlightLoop from '../components/ui/FlightLoop';
 import { useParallax } from '../hooks/useInteractions';
 import {
   packages,
@@ -53,6 +54,9 @@ const AGENCY_PERKS = [
 
 const featuredPackages = [packages[0], packages[6], packages[1]];
 
+// The brand tagline from the logo
+const TAGLINE = ['Journeys', 'Connected', 'Limitless'];
+
 // Group preview numbers are derived from data — no hard-coded totals
 const previewShare = proposals[0].pricePerPerson;
 const previewPaid = groupMembers.filter((m) => m.status === 'paid').length;
@@ -66,10 +70,10 @@ export default function LandingPage() {
   const [query, setQuery] = useState('');
   const [style, setStyle] = useState('');
 
-  // The postcard collage drifts with the mouse for a sense of depth
+  // Clouds, the flight loop and the postcards drift with the mouse,
+  // each by a different amount, for a sense of depth
   const heroRef = useRef(null);
-  const visualRef = useRef(null);
-  useParallax(heroRef, visualRef);
+  useParallax(heroRef, heroRef);
 
   function handleSearch(e) {
     e.preventDefault();
@@ -86,9 +90,24 @@ export default function LandingPage() {
           HERO
           ============================================ */}
       <section className="hero" ref={heroRef}>
+        {/* Sky: drifting clouds, as in the logo's open sky */}
+        <div className="hero__sky" aria-hidden="true">
+          <span className="cloud cloud--1" />
+          <span className="cloud cloud--2" />
+          <span className="cloud cloud--3" />
+          <span className="cloud cloud--4" />
+        </div>
+
         <div className="container hero__inner">
           <div className="hero__copy">
-            <span className="eyebrow eyebrow--coral" data-reveal>No. 001 — India&apos;s travel marketplace</span>
+            <p className="hero__tagline">
+              <span className="visually-hidden">Journeys. Connected. Limitless.</span>
+              {TAGLINE.map((word, i) => (
+                <span key={word} className="hero__tagline-word" aria-hidden="true" data-reveal style={{ '--reveal-delay': `${i * 160}ms` }}>
+                  {word}<i>.</i>
+                </span>
+              ))}
+            </p>
             <h1 className="hero__title" data-reveal style={{ '--reveal-delay': '90ms' }}>
               Tell us the trip.
               <br />
@@ -134,8 +153,8 @@ export default function LandingPage() {
           </div>
 
           {/* Postcard collage */}
-          <div className="hero__visual" aria-hidden="true" ref={visualRef} data-reveal="zoom" style={{ '--reveal-delay': '150ms' }}>
-            <div className="hero__sun" />
+          <div className="hero__visual" aria-hidden="true" data-reveal="zoom" style={{ '--reveal-delay': '150ms' }}>
+            <FlightLoop className="hero__loop" />
             <figure className="postcard postcard--a">
               <SmartImage src={destinationImages.ladakhFlags} alt="" eager />
               <figcaption>Pangong · Ladakh</figcaption>
@@ -211,7 +230,7 @@ export default function LandingPage() {
       </section>
 
       {/* ============================================
-          HOW IT WORKS — railway line
+          HOW IT WORKS — the road from the logo
           ============================================ */}
       <section className="section">
         <div className="container">
@@ -222,9 +241,9 @@ export default function LandingPage() {
             </h2>
           </div>
 
-          <ol className="railway">
+          <ol className="railway" data-reveal>
             {STATIONS.map((station, i) => (
-              <li key={station.title} className="railway__stop" data-reveal style={{ '--reveal-delay': `${i * 120}ms` }}>
+              <li key={station.title} className="railway__stop" style={{ '--reveal-delay': `${i * 140}ms` }}>
                 <span className="railway__dot" aria-hidden="true" />
                 <span className="railway__num">Stop {String(i + 1).padStart(2, '0')}</span>
                 <h3>{station.title}</h3>
@@ -305,6 +324,7 @@ export default function LandingPage() {
           AGENCY CTA — poster band
           ============================================ */}
       <section className="agency-band">
+        <FlightLoop tone="light" duration={20} className="agency-band__loop" />
         <div className="container agency-band__inner">
           <div data-reveal="left">
             <span className="eyebrow eyebrow--plain agency-band__eyebrow">

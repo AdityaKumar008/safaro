@@ -1,0 +1,48 @@
+/* ============================================
+   FLIGHT LOOP — the logo's ∞ as a flight route
+   ============================================ */
+.flight-loop {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.flight-loop__halo {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.flight-loop__route {
+  fill: none;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.5 11;
+  animation: loop-march 2.4s linear infinite;
+}
+
+@keyframes loop-march {
+  to { stroke-dashoffset: -23; }
+}
+
+/* ---------- brand tone (light areas) ---------- */
+.flight-loop--brand .flight-loop__halo { stroke: rgba(255, 255, 255, 0.55); }
+.flight-loop--brand .flight-loop__stop-a { stop-color: #0C2753; }
+.flight-loop--brand .flight-loop__stop-b { stop-color: #14446D; }
+.flight-loop--brand .flight-loop__stop-c { stop-color: #0A8F98; }
+.flight-loop--brand .flight-loop__plane { fill: #0C2753; }
+
+[data-theme="dark"] .flight-loop--brand .flight-loop__halo { stroke: rgba(140, 212, 245, 0.08); }
+[data-theme="dark"] .flight-loop--brand .flight-loop__stop-a { stop-color: #8CD4F5; }
+[data-theme="dark"] .flight-loop--brand .flight-loop__stop-b { stop-color: #5FC3E6; }
+[data-theme="dark"] .flight-loop--brand .flight-loop__stop-c { stop-color: #3ECFCF; }
+[data-theme="dark"] .flight-loop--brand .flight-loop__plane { fill: #A6EAFA; }
+
+/* ---------- light tone (on navy / teal bands) ---------- */
+.flight-loop--light .flight-loop__halo { stroke: rgba(255, 255, 255, 0.06); }
+.flight-loop--light .flight-loop__stop-a { stop-color: rgba(197, 243, 255, 0.35); }
+.flight-loop--light .flight-loop__stop-b { stop-color: rgba(197, 243, 255, 0.7); }
+.flight-loop--light .flight-loop__stop-c { stop-color: #C5F3FF; }
+.flight-loop--light .flight-loop__plane { fill: #C5F3FF; }

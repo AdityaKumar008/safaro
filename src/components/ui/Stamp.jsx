@@ -11,7 +11,7 @@ import './Stamp.css';
 export default function Stamp({
   text = 'VERIFIED AGENCY • SAFARO • INDIA • ',
   size = 120,
-  tone = 'coral', // coral | teal | ink | sun
+  tone = 'brand', // brand | ocean | ink | sky
   spin = true,
   className = '',
   children,

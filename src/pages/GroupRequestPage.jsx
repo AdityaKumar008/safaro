@@ -134,10 +134,10 @@ export default function GroupRequestPage() {
   if (submitted) {
     return (
       <div className="container req-success" data-reveal="zoom">
-        <Stamp size={140} tone="coral" text="REQUEST POSTED • AGENCIES NOTIFIED • ">
+        <Stamp size={140} tone="brand" text="REQUEST POSTED • AGENCIES NOTIFIED • ">
           <CheckCircleIcon size={34} />
         </Stamp>
-        <span className="eyebrow eyebrow--coral">You&apos;re on the board</span>
+        <span className="eyebrow eyebrow--brand">You&apos;re on the board</span>
         <h1 className="page-title">Your trip request is live.</h1>
         <p className="page-lede">
           Verified agencies that run <strong>{form.tripStyle.toLowerCase()}</strong> trips around{' '}
@@ -167,7 +167,7 @@ export default function GroupRequestPage() {
       <div className="container req__layout">
         <form className="req__form" onSubmit={handleSubmit} noValidate data-reveal="left">
           <header className="req__header">
-            <span className="eyebrow eyebrow--coral">
+            <span className="eyebrow eyebrow--brand">
               Custom trip request
             </span>
             <h1 className="page-title">

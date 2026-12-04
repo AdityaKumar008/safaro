@@ -28,7 +28,7 @@ The report's market numbers are used on the landing page: **1.4 B+** domestic tr
 
 ## 2. Design direction: "Ticket & Poster"
 
-> **Updated in round 2:** the colours, buttons, theme switch and logo colours below were replaced, and interactive effects were added. See **section 8**.
+> **Updated twice:** round 2 replaced the colours, buttons and theme switch (section 8); round 3 rebuilt the whole look around the official Safaro logo (**section 10**). The palette, fonts and logo listed below are no longer current.
 
 **Pinterest research (in Chrome).** Searches used:
 - `travel website ui design`
@@ -347,3 +347,161 @@ No packages were added; `package.json` is unchanged in this round.
 - It now links the live GitHub Pages site: https://adityakumar008.github.io/safaro/
   - The URL comes from the repo remote and the `/safaro/` base path in `vite.config.js`.
   - The link works once `npm run deploy` has been run.
+
+---
+
+## 10. Round 3: theme rebuilt around the Safaro logo (4 Dec 2026)
+
+**What you asked for:**
+- restyle the frontend to match the logo you shared (`Safaro_Logo.jpeg`, the one with the S-road, plane and infinity loop);
+- add more interactive elements.
+
+Nothing outside this was changed, and nothing was committed or pushed.
+
+**Pinterest research (in Chrome).** Searches used:
+- `sky blue navy teal travel website ui design`
+- `airplane dotted flight path clouds hero section web design`
+
+What I took from it (ideas only): airy sky gradients, cloud layers at the edges of sections, and a plane on a dotted curved route.
+
+### 10.1 Logo on the site
+- **Mark:** your actual logo is used (not a redrawing). `Safaro_Logo.jpeg` was cropped into:
+  - `public/brand/safaro-mark.webp` (512px): the S-road, plane and loop on the logo's own sky-blue tile. It's used in the navbar, footer, login/signup and 404 pages.
+  - `public/favicon.png` (64px) and `public/apple-touch-icon.png` (180px): the browser tab and phone home-screen icons. The old `public/favicon.svg` was deleted.
+- **Wordmark:** "SAFARO" is drawn as live text in the logo's style: wide-spaced capitals, an **A without a crossbar** (drawn as a small Λ shape), and a teal **O**. Screen readers read it as "Safaro".
+- **Tagline:** "Journeys. Connected. Limitless." appears:
+  - under the logo in the footer;
+  - in the footer's bottom strip;
+  - as the hero's opening line;
+  - in the page description.
+- **Hover:** the logo tile tilts, zooms toward the plane and a light sweep crosses it.
+- `Safaro_Logo.jpeg` itself was left untouched in the project folder.
+
+### 10.2 New palette: "Sky & Ocean" (sampled from the logo)
+
+| Token | Light | Dark ("night flight") | From the logo |
+|---|---|---|---|
+| `--sky` | `#C5F3FF` | `#A6EAFA` | Background |
+| `--paper` | `#EBF9FE` | `#061226` | Page background (softened sky) |
+| `--ink` | `#0C2753` | `#E8F5FF` | Navy of the plane, road and lettering |
+| `--ocean` | `#14446D` | `#8CD4F5` | Mid-blue of the S-road (active / selected) |
+| `--brand` | `#088189` | `#3ECFCF` | Teal of the loop and the O (main accent) |
+| `--star` | `#E39B17` | `#F5BE4E` | Gold, kept only for rating stars and "pending" |
+
+**Gradients:**
+- `--grad-brand`: navy → mid-blue → teal, like the S running into the O. Used for the main buttons, progress bars, the road and the agency band.
+- `--grad-sky`: the hero sky.
+
+**Token renames:**
+- `--coral` → `--brand`, `--teal` → `--ocean`, `--sun` → `--sky` (stars → `--star`).
+- `--grad-sunset` → `--grad-brand`, `--grad-sea` → `--grad-deep`.
+- Variant names to match: `Stamp tone="brand|ocean"`, `Badge variant="ocean"`, `.eyebrow--brand`.
+- Old hard-coded sunset and orange colours were remapped.
+
+**Contrast:**
+- The teal used under white text (`#088189`) passes the AA contrast standard (4.65:1).
+- Muted grey text is 4.75:1 on the page background, and about 4.4:1 on the darker section tint.
+
+### 10.3 Type
+- **Jost** (geometric, close to the logo lettering) for headings and the wordmark.
+- **Manrope** for body text.
+- Labels, eyebrows and form labels use spaced capitals like the tagline (`--font-label`).
+- Only the departure board keeps a monospace font (`--font-code`, JetBrains Mono) for its split-flap look.
+- The serif "Instrument Serif" and "Bricolage Grotesque" fonts are no longer loaded.
+- Highlighted heading words are now navy → teal gradient text (not italic).
+
+### 10.4 Look and layout changes
+- **Landing hero:**
+  - a sky-gradient background with **drifting clouds**;
+  - a cloud bank melting into the page below;
+  - a floating rounded search card.
+  - The old sunset circle is gone.
+- **Market facts:** a rounded white card that overlaps the hero, with gradient numbers.
+- **How it works:** now the **winding road from the logo**: a navy-to-teal road with white lane markings. It's vertical on mobile.
+- **Agency band:** the logo gradient (navy → teal), with headline words in sky blue.
+- **Footer:**
+  - navy "night" band with a soft **cloud-bank top edge**;
+  - the logo with its tagline;
+  - a giant "SAFARO" in the logo lettering.
+- **Buttons:**
+  - Primary uses the logo gradient; the accent button is sky blue with navy text.
+  - Outline buttons turn teal on hover.
+- **Cards and panels:**
+  - The old hard "offset" shadows (ticket style) were replaced by soft navy shadows and rounder corners: booking pass, share card, request preview, popup.
+  - Thin navy outlines on large panels were softened.
+- **Theme switch:** recoloured to the logo's sky by day and navy by night.
+- **Departure board:** sky-blue text and a teal "live" pulse instead of gold and orange.
+- **Login/signup:** the poster's accent is now sky-to-teal.
+
+### 10.5 New interactive elements
+
+| Element | Where | What it does |
+|---|---|---|
+| **Flight progress** | Bottom edge of the navbar, every page | As you scroll, the logo's plane flies along a dotted route and leaves a navy → teal trail showing how far down the page you are. |
+| **Flight loop** | Landing hero (over the postcards), agency band, login/signup poster | The logo's ∞ loop as a dotted flight route. The dots march along it and a plane flies round it. |
+| **Tagline reveal** | Landing hero | "Journeys. Connected. Limitless." comes in one word at a time. |
+| **Drifting clouds** | Landing hero | Clouds slowly drift and shift with the mouse (parallax), along with the loop and postcards. |
+| **Road roll-out** | "How it works" | The road rolls out when it scrolls into view, its lane markings keep moving like you're driving, then the stops pop in one by one. Stops grow and fill teal on hover. |
+| **Plane fly-by** | Theme switch | On hover, a tiny plane flies across the switch's sky. |
+| **Nav route underline** | Navbar links | A navy → teal line grows under a link on hover and stays under the current page. |
+| **Rippling wordmark** | Footer | Hover the giant "SAFARO" and its letters lift one after another. |
+| **Gradient slide** | Main buttons | The navy → teal gradient slides along on hover. |
+
+The effects from round 2 (scroll reveal, card tilt, counting numbers, hero parallax) are all still in place.
+
+**Reduce motion:** with "reduce motion" switched on, the plane on the loop stays still, the marching and driving animations stop, and content shows immediately.
+
+### 10.6 Small fix found while testing
+- **Problem:** the "For travel agencies" label on the agency band showed in dark navy on the dark band, so it was almost invisible.
+- **Cause:** the base stylesheet loads after the page styles and was overriding it.
+- **Fix:** made that rule more specific.
+
+### 10.7 Files
+
+**New**
+
+| File | Purpose |
+|---|---|
+| `public/brand/safaro-mark.webp` | Logo mark tile, cropped from `Safaro_Logo.jpeg` |
+| `public/favicon.png`, `public/apple-touch-icon.png` | Browser and phone icons from the logo |
+| `src/components/layout/FlightProgress.jsx` / `.css` | Scroll progress plane under the navbar |
+| `src/components/ui/FlightLoop.jsx` / `.css` | ∞ flight route with a flying plane |
+
+**Removed:** `public/favicon.svg` (the old sunset logo).
+
+**Changed**
+- **Root and app shell:**
+  - `index.html`: fonts, favicon, theme colour and description.
+  - `src/index.css`: new tokens, fonts, labels, accent text and the cloud-edge mask.
+  - `src/context/ThemeContext.jsx`: browser theme colours.
+- **Layout:**
+  - `Logo.jsx` / `.css`: the real logo plus the wordmark.
+  - `Navbar.jsx` / `.css`: flight progress and the route underline.
+  - `Footer.jsx` / `.css`.
+  - `ThemeToggle.jsx` / `.css`.
+- **Icons:** `src/components/icons/index.jsx` (new `PlaneIcon`).
+- **UI:** `Button.css`, `Badge.jsx` / `.css`, `Stamp.jsx` / `.css`, `Avatar.jsx` / `.css`, `Modal.css`, `SmartImage.css`, `src/context/Toast.css`.
+- **Trip:** `DepartureBoard.css`, `PackageCard.css`, `ProposalCard.css`, `PaymentTracker.css`.
+- **Auth:** `src/components/auth/AuthParts.jsx`, `src/pages/AuthPages.css`.
+- **Pages:**
+  - `LandingPage.jsx` / `.css` (largest change);
+  - CSS colour and font updates in every other page;
+  - variant renames in `AgencyDashboardPage.jsx`, `GroupRequestPage.jsx`, `PaymentTrackerPage.jsx`, `ProposalComparisonPage.jsx` and `TripDetailPage.jsx`;
+  - the logo size in `NotFoundPage.jsx`.
+
+No packages were added.
+
+### 10.8 Testing (4 Dec 2026)
+- **Build:** the production build passes with 97 modules.
+- **Browser, desktop (1366px):** checked in light and dark mode:
+  - logo and wordmark;
+  - hero clouds, tagline, the flight loop with the moving plane;
+  - flight progress under the navbar;
+  - the road roll-out;
+  - cards, the agency band and the footer cloud edge and wordmark;
+  - browse, trip, proposals, payment tracker, dashboard, request, login and 404 pages.
+- **Mobile (375px):** no sideways scrolling on any page, the mobile menu works, and the tagline fits on one line.
+- **Login/signup:** the signup "Done" popup still works with test details. It's in-memory only; nothing is saved.
+- **Console:** no errors or warnings.
+- **Cleanup:** the temporary preview config (`.claude/`) and the test build (`dist/`) were deleted.
+- **Git:** nothing was committed or pushed.

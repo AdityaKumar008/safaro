@@ -7,7 +7,7 @@
   --btn-bg: var(--card-raised);
   --btn-fg: var(--ink);
   --btn-border: transparent;
-  --btn-glow: 0 10px 24px -12px rgba(15, 42, 46, 0.45);
+  --btn-glow: 0 10px 24px -12px rgba(12, 39, 83, 0.45);
 
   position: relative;
   isolation: isolate;
@@ -116,38 +116,47 @@
    03. VARIANTS
    ============================================ */
 
-/* Primary — sunset gradient */
+/* Primary — the logo gradient (navy road → teal loop). On hover the
+   gradient slides along, like the S running into the O. */
 .btn--primary {
-  --btn-bg: linear-gradient(115deg, #D24A1F 0%, #E8602A 100%);
+  --btn-bg: linear-gradient(115deg, #0C2753 0%, #14446D 38%, #088189 72%, #0C2753 100%);
   --btn-fg: #FFFFFF;
   --btn-glow: var(--shadow-glow);
-  text-shadow: 0 1px 1px rgba(120, 35, 8, 0.25);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  transition:
+    transform 220ms cubic-bezier(.3, 1.4, .5, 1),
+    box-shadow var(--t-base),
+    background-position 700ms var(--ease);
+}
+
+.btn--primary:hover {
+  background-position: 72% 50%;
 }
 
 [data-theme="dark"] .btn--primary {
-  --btn-bg: linear-gradient(115deg, #FF7A4D 0%, #FF9A55 100%);
-  --btn-fg: var(--on-coral);
-  text-shadow: none;
+  --btn-bg: linear-gradient(115deg, #3ECFCF 0%, #8CD4F5 45%, #3ECFCF 100%);
+  --btn-fg: #04211F;
 }
 
-/* Ink — deep sea teal */
+/* Ink — deep navy */
 .btn--ink {
-  --btn-bg: var(--grad-sea);
+  --btn-bg: var(--grad-deep);
   --btn-fg: var(--on-deep);
-  --btn-glow: 0 14px 30px -12px rgba(14, 90, 92, 0.7);
+  --btn-glow: 0 14px 30px -12px rgba(12, 39, 83, 0.7);
 }
 
 [data-theme="dark"] .btn--ink {
-  --btn-bg: var(--teal);
-  --btn-fg: var(--on-teal);
-  --btn-glow: 0 14px 30px -12px rgba(82, 199, 184, 0.55);
+  --btn-bg: var(--ocean);
+  --btn-fg: var(--on-ocean);
+  --btn-glow: 0 14px 30px -12px rgba(140, 212, 245, 0.5);
 }
 
-/* Accent — golden sun */
+/* Accent — the logo's sky blue with navy text */
 .btn--accent {
-  --btn-bg: var(--sun);
-  --btn-fg: #0F2A2E;
-  --btn-glow: 0 14px 30px -12px rgba(244, 177, 62, 0.75);
+  --btn-bg: var(--sky);
+  --btn-fg: #0C2753;
+  --btn-glow: 0 14px 30px -12px rgba(140, 220, 245, 0.85);
 }
 
 /* Outline — quiet, card-coloured */
@@ -158,11 +167,12 @@
 }
 
 .btn--outline::after {
-  background: linear-gradient(105deg, transparent 30%, rgba(31, 145, 132, 0.12) 50%, transparent 70%);
+  background: linear-gradient(105deg, transparent 30%, rgba(8, 129, 137, 0.12) 50%, transparent 70%);
 }
 
 .btn--outline:hover {
-  --btn-border: var(--teal);
+  --btn-border: var(--brand);
+  color: var(--brand-text);
 }
 
 /* Ghost: no frame, just ink + underline sweep */
@@ -186,7 +196,7 @@
 .btn--ghost:hover {
   transform: none;
   box-shadow: none;
-  color: var(--coral-text);
+  color: var(--brand-text);
 }
 
 .btn--ghost:hover .btn__label {

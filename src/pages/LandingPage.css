@@ -1,13 +1,32 @@
 /* ============================================
-   01. HERO
+   01. HERO — the logo's open sky
    ============================================ */
 .hero {
   position: relative;
-  padding: var(--space-8) 0 var(--space-8);
+  padding: var(--space-8) 0 calc(var(--space-8) + 30px);
   overflow: hidden;
+  background: var(--grad-sky);
+}
+
+/* Cloud bank along the bottom edge, melting into the page */
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 44px;
+  z-index: 1;
+  background: var(--paper);
+  -webkit-mask: var(--cloud-edge) 120px 0 / 480px 44px repeat-x;
+  mask: var(--cloud-edge) 120px 0 / 480px 44px repeat-x;
+  transform: scaleY(-1);
+  pointer-events: none;
 }
 
 .hero__inner {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
   gap: var(--space-7);
@@ -19,10 +38,37 @@
   z-index: 2;
 }
 
+/* Tagline: the three words arrive one after another */
+.hero__tagline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.hero__tagline::before {
+  content: '';
+  align-self: center;
+  width: 30px;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+.hero__tagline-word i {
+  font-style: normal;
+  color: var(--brand);
+}
+
 .hero__title {
-  font-size: clamp(3rem, 7vw, 5.6rem);
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  font-size: clamp(3rem, 6.6vw, 5.4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
   margin: var(--space-4) 0 var(--space-5);
 }
 
@@ -33,21 +79,24 @@
   margin-bottom: var(--space-6);
 }
 
-/* Ticket-style quick search */
+/* Floating search card */
 .hero__search {
   display: grid;
   grid-template-columns: 1.4fr 1fr auto;
   align-items: stretch;
   max-width: 620px;
-  background: var(--card-raised);
-  border: 1.5px solid var(--ink);
-  border-radius: var(--radius-md);
-  box-shadow: 5px 5px 0 var(--ink);
+  background: color-mix(in srgb, var(--card-raised) 92%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: box-shadow var(--t-base), transform var(--t-base);
 }
 
-[data-theme="dark"] .hero__search {
-  border-color: var(--line-strong);
-  box-shadow: 5px 5px 0 #04181B;
+.hero__search:focus-within {
+  box-shadow: var(--shadow-lg), 0 0 0 4px rgba(8, 129, 137, 0.18);
+  transform: translateY(-2px);
 }
 
 .hero__search-field {
@@ -55,23 +104,25 @@
   flex-direction: column;
   justify-content: center;
   gap: 4px;
-  padding: 10px 16px;
+  padding: 12px 18px;
   min-width: 0;
   cursor: text;
+  border-radius: 20px;
 }
 
 .hero__search-field--style {
-  border-left: 2px dashed var(--line-strong);
+  border-left: 1px solid var(--line);
+  border-radius: 0;
   cursor: pointer;
 }
 
 .hero__search-label {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--coral-text);
+  color: var(--brand-text);
 }
 
 .hero__search-control {
@@ -104,24 +155,15 @@
   color: var(--ink);
 }
 
-.hero__search-field:focus-within {
-  background: var(--paper-deep);
-}
-
 .hero__search-btn {
-  margin: 7px;
-  box-shadow: none;
-}
-
-.hero__search-btn:hover,
-.hero__search-btn:active {
+  margin: 8px;
   box-shadow: none;
 }
 
 .hero__alt {
   margin-top: var(--space-4);
   font-size: 0.92rem;
-  color: var(--ink-muted);
+  color: var(--ink-soft);
 }
 
 .hero__alt a {
@@ -130,38 +172,85 @@
   gap: 4px;
   color: var(--ink);
   font-weight: 600;
-  border-bottom: 1.5px solid var(--coral);
+  border-bottom: 1.5px solid var(--brand);
 }
 
 .hero__alt a:hover {
-  color: var(--coral-text);
+  color: var(--brand-text);
+}
+
+/* ---------- Clouds ---------- */
+.hero__sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  display: block;
+  width: 200px;
+  height: 56px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  filter: blur(0.5px);
+  animation: cloud-drift 60s linear infinite alternate;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.cloud::before {
+  width: 92px;
+  height: 92px;
+  top: -46px;
+  left: 30px;
+}
+
+.cloud::after {
+  width: 66px;
+  height: 66px;
+  top: -30px;
+  left: 104px;
+}
+
+.cloud--1 { top: 14%; left: -4%; scale: 0.9; translate: calc(var(--px, 0) * -10px) 0; }
+.cloud--2 { top: 8%;  left: 46%; scale: 0.55; opacity: 0.8; animation-duration: 80s; translate: calc(var(--px, 0) * -6px) 0; }
+.cloud--3 { top: 72%; left: 8%; scale: 0.7; opacity: 0.7; animation-duration: 70s; animation-direction: alternate-reverse; translate: calc(var(--px, 0) * -14px) 0; }
+.cloud--4 { top: 36%; right: -6%; scale: 1.1; opacity: 0.75; animation-duration: 90s; animation-direction: alternate-reverse; translate: calc(var(--px, 0) * -18px) 0; }
+
+[data-theme="dark"] .cloud {
+  background: rgba(140, 212, 245, 0.07);
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(90px); }
 }
 
 /* ============================================
-   02. HERO — POSTCARD COLLAGE
+   02. HERO — FLIGHT LOOP + POSTCARD COLLAGE
    ============================================ */
 .hero__visual {
   position: relative;
   height: 520px;
 }
 
-.hero__sun {
+/* The logo's infinity loop, with a plane flying round it —
+   it passes over the postcards, like a route across the map */
+.hero__loop {
   position: absolute;
-  top: 6%;
-  right: 4%;
-  width: 62%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 34%, #FFE3A1 0%, #F7BE55 38%, #F28A3A 78%, #E8642E 100%);
-  box-shadow: 0 0 80px 10px rgba(244, 177, 62, 0.35);
-  opacity: 0.95;
-  /* parallax: drifts slightly against the mouse */
-  translate: calc(var(--px, 0) * -12px) calc(var(--py, 0) * -10px);
-}
-
-[data-theme="dark"] .hero__sun {
-  opacity: 0.8;
-  box-shadow: 0 0 90px 14px rgba(255, 122, 77, 0.22);
+  top: 10%;
+  left: -14%;
+  width: 128%;
+  z-index: 5;
+  translate: calc(var(--px, 0) * 22px) calc(var(--py, 0) * 16px);
 }
 
 .postcard {
@@ -169,7 +258,7 @@
   margin: 0;
   padding: 10px 10px 34px;
   background: #FFFFFF;
-  border-radius: 6px;
+  border-radius: 10px;
   box-shadow: var(--shadow-lg);
   transition: transform 500ms var(--ease);
 }
@@ -179,18 +268,19 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 3px;
+  border-radius: 6px;
 }
 
 .postcard figcaption {
   position: absolute;
   left: 12px;
   bottom: 9px;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #3C5659;
+  color: #34507A;
 }
 
 .postcard--a {
@@ -232,7 +322,7 @@
   right: 6%;
   bottom: 4%;
   z-index: 5;
-  background: color-mix(in srgb, var(--paper) 85%, transparent);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
   border-radius: 50%;
   transform: rotate(-12deg);
   translate: calc(var(--px, 0) * 50px) calc(var(--py, 0) * 34px);
@@ -247,13 +337,19 @@
   align-items: center;
   gap: 10px;
   padding: 8px 14px 8px 8px;
-  background: var(--ink);
-  color: var(--on-ink);
+  background: var(--grad-deep);
+  color: #EAF8FF;
   border-radius: var(--radius-full);
   font-size: 0.82rem;
   box-shadow: var(--shadow-md);
   animation: chip-float 5s ease-in-out infinite;
   translate: calc(var(--px, 0) * 60px) calc(var(--py, 0) * 40px);
+}
+
+[data-theme="dark"] .hero__bid-chip {
+  background: var(--card-raised);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
 }
 
 .hero__bid-avatars {
@@ -263,7 +359,7 @@
 .hero__bid-avatars .avatar {
   padding: 0;
   margin-left: -8px;
-  border: 2px solid var(--ink);
+  border: 2px solid #0C2753;
 }
 
 .hero__bid-avatars .avatar:first-child {
@@ -278,13 +374,9 @@
    03. MARKET FACTS STRIP
    ============================================ */
 .facts {
-  border-top: 1.5px solid var(--ink);
-  border-bottom: 1.5px solid var(--ink);
-  background: var(--paper-deep);
-}
-
-[data-theme="dark"] .facts {
-  border-color: var(--line-strong);
+  position: relative;
+  z-index: 2;
+  margin-top: -40px;
 }
 
 .facts__inner {
@@ -292,8 +384,17 @@
   grid-template-columns: 1fr 1.6fr;
   gap: var(--space-6);
   align-items: center;
-  padding-top: var(--space-6);
-  padding-bottom: var(--space-6);
+  padding: var(--space-6);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 561px) {
+  .facts__inner {
+    width: calc(100% - var(--space-5) * 2);
+  }
 }
 
 .facts__intro {
@@ -312,14 +413,19 @@
 
 .facts__item {
   padding: 0 var(--space-5);
-  border-left: 2px dashed var(--line-strong);
+  border-left: 1px solid var(--line);
 }
 
 .facts__item dt {
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 500;
   line-height: 1;
-  color: var(--coral-text);
+  color: var(--brand-text);
+  background: var(--grad-accent-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .facts__item dd {
@@ -339,32 +445,58 @@
 }
 
 /* ============================================
-   05. RAILWAY — how it works
+   05. ROAD — how it works (the winding road of the logo)
    ============================================ */
 .railway {
   position: relative;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: var(--space-5);
-  counter-reset: stop;
 }
 
-/* the track */
+/* the road: navy tarmac with a white dashed centre line */
 .railway::before {
   content: '';
   position: absolute;
-  top: 11px;
+  top: 9px;
   left: 0;
   right: 0;
-  height: 6px;
-  border-top: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
-  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 12px);
-  opacity: 0.85;
+  height: 12px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0 14px, transparent 14px 28px) 0 50% / 28px 2px repeat-x,
+    var(--grad-brand);
+  transform-origin: left center;
 }
 
 [data-theme="dark"] .railway::before {
-  opacity: 0.4;
+  background:
+    linear-gradient(90deg, rgba(6, 18, 38, 0.85) 0 14px, transparent 14px 28px) 0 50% / 28px 2px repeat-x,
+    var(--grad-brand);
+}
+
+/* When the road scrolls into view it rolls out, then its lane
+   markings keep moving like you're driving along it */
+.reveal-on .railway[data-revealed]::before {
+  animation: road-roll 1200ms var(--ease) both, road-drive 1.6s linear 1200ms infinite;
+}
+
+@keyframes road-roll {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes road-drive {
+  to { background-position: 28px 50%, 0 0; }
+}
+
+.reveal-on .railway:not([data-revealed]) .railway__stop {
+  opacity: 0;
+}
+
+.reveal-on .railway[data-revealed] .railway__stop {
+  animation: reveal-up 700ms var(--ease) both;
+  animation-delay: calc(var(--reveal-delay, 0ms) + 300ms);
 }
 
 .railway__stop {
@@ -376,27 +508,35 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: var(--paper);
-  border: 3px solid var(--coral);
+  background: var(--card);
+  border: 3px solid var(--brand);
+  box-shadow: 0 4px 10px -4px rgba(12, 39, 83, 0.4);
+  transition: transform 300ms cubic-bezier(.3, 1.6, .5, 1), background-color var(--t-fast);
+}
+
+.railway__stop:hover .railway__dot {
+  transform: scale(1.18);
+  background: var(--brand);
 }
 
 .railway__stop:last-child .railway__dot {
-  background: var(--coral);
+  background: var(--brand);
 }
 
 .railway__num {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--coral-text);
+  color: var(--brand-text);
 }
 
 .railway__stop h3 {
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   margin: 6px 0 8px;
 }
 
@@ -427,14 +567,15 @@
 .group__preview {
   padding: var(--space-6);
   background: var(--card);
-  border: 1.5px solid var(--ink);
-  border-radius: var(--radius-lg);
-  box-shadow: 8px 8px 0 var(--teal);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
   transform: rotate(1.2deg);
+  transition: transform 500ms var(--ease);
 }
 
-[data-theme="dark"] .group__preview {
-  border-color: var(--line-strong);
+.group__preview:hover {
+  transform: rotate(0deg) translateY(-4px);
 }
 
 .group__preview-head {
@@ -449,11 +590,11 @@
 }
 
 .group__preview-badge {
-  padding: 5px 9px;
-  border-radius: var(--radius-xs);
-  background: var(--warn-bg);
-  color: var(--warn);
-  font-family: var(--font-mono);
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  background: var(--sky-soft);
+  color: var(--brand-text);
+  font-family: var(--font-display);
   font-weight: 600;
 }
 
@@ -473,7 +614,7 @@
 
 .group__preview-track > div {
   height: 100%;
-  background: linear-gradient(90deg, var(--teal) 0%, var(--teal-bright) 100%);
+  background: var(--grad-brand);
   border-radius: inherit;
   transform-origin: left center;
 }
@@ -499,56 +640,64 @@
 }
 
 .group__preview-foot .mono {
-  color: var(--teal);
+  color: var(--ocean);
   font-weight: 600;
 }
 
 /* ============================================
-   08. AGENCY BAND — sunset poster
+   08. AGENCY BAND — the logo gradient, with the
+   infinity loop flying behind it
    ============================================ */
 .agency-band {
+  position: relative;
+  overflow: hidden;
   margin-top: var(--space-6);
   padding: var(--space-8) 0;
   background:
-    radial-gradient(circle at 92% 20%, rgba(247, 190, 85, 0.6) 0 120px, transparent 121px),
-    radial-gradient(circle at 92% 20%, rgba(247, 190, 85, 0.18) 0 190px, transparent 191px),
-    linear-gradient(120deg, #B8401A 0%, #D9501F 45%, #EC6A2C 100%);
-  color: #FFFBF5;
+    radial-gradient(ellipse 50% 80% at 90% 10%, rgba(197, 243, 255, 0.22), transparent 70%),
+    linear-gradient(115deg, #0C2753 0%, #14446D 45%, #0A8F98 100%);
+  color: #F5FCFF;
 }
 
 [data-theme="dark"] .agency-band {
   background:
-    radial-gradient(circle at 92% 20%, rgba(247, 190, 85, 0.35) 0 120px, transparent 121px),
-    radial-gradient(circle at 92% 20%, rgba(247, 190, 85, 0.1) 0 190px, transparent 191px),
-    linear-gradient(120deg, #5E2310 0%, #8A3416 55%, #A8461C 100%);
+    radial-gradient(ellipse 50% 80% at 90% 10%, rgba(62, 207, 207, 0.18), transparent 70%),
+    linear-gradient(115deg, #071A38 0%, #0C2D55 50%, #0B5F6E 100%);
+}
+
+.agency-band__loop {
+  position: absolute;
+  right: -6%;
+  top: 50%;
+  width: min(820px, 72%);
+  transform: translateY(-50%);
+  opacity: 0.45;
 }
 
 .agency-band__inner {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: var(--space-7);
   align-items: end;
 }
 
-.agency-band__eyebrow {
-  color: rgba(255, 251, 245, 0.85);
+.agency-band .agency-band__eyebrow {
+  color: rgba(245, 252, 255, 0.85);
 }
 
 .agency-band__title {
   margin-top: var(--space-3);
-  font-size: clamp(2.8rem, 6vw, 5rem);
-  line-height: 0.95;
-  color: #FFFBF5;
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  line-height: 0.98;
+  color: #F5FCFF;
 }
 
 .agency-band__title .accent-italic {
-  color: #0F2A2E;
+  color: #C5F3FF;
   background: none;
   -webkit-text-fill-color: currentColor;
-}
-
-[data-theme="dark"] .agency-band__title .accent-italic {
-  color: #F7BE55;
 }
 
 .agency-band__perks {
@@ -565,6 +714,10 @@
   font-size: 0.98rem;
 }
 
+.agency-band__perks svg {
+  color: #C5F3FF;
+}
+
 .agency-band__actions {
   display: flex;
   align-items: center;
@@ -573,15 +726,11 @@
 }
 
 .agency-band__ghost {
-  color: #FFFBF5;
+  color: #F5FCFF;
 }
 
 .agency-band__ghost:hover {
-  color: #0F2A2E;
-}
-
-[data-theme="dark"] .agency-band__ghost:hover {
-  color: #F7BE55;
+  color: #C5F3FF;
 }
 
 /* ============================================
@@ -611,18 +760,34 @@
     gap: 0;
   }
 
-  /* vertical track */
+  /* vertical road */
   .railway::before {
     top: 0;
     bottom: 0;
-    left: 11px;
+    left: 9px;
     right: auto;
-    width: 6px;
+    width: 12px;
     height: auto;
-    border: none;
-    border-left: 2px solid var(--ink);
-    border-right: 2px solid var(--ink);
-    background: repeating-linear-gradient(180deg, var(--ink) 0 2px, transparent 2px 12px);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0 14px, transparent 14px 28px) 50% 0 / 2px 28px repeat-y,
+      linear-gradient(180deg, #0C2753 0%, #14446D 45%, #088189 100%);
+    transform-origin: center top;
+  }
+
+  [data-theme="dark"] .railway::before {
+    background:
+      linear-gradient(180deg, rgba(6, 18, 38, 0.85) 0 14px, transparent 14px 28px) 50% 0 / 2px 28px repeat-y,
+      linear-gradient(180deg, #1D5494 0%, #167E9E 48%, #3ECFCF 100%);
+  }
+
+  .reveal-on .railway[data-revealed]::before {
+    animation: road-roll-down 1200ms var(--ease) both, road-drive-down 1.6s linear 1200ms infinite;
+  }
+
+  .agency-band__loop {
+    width: 120%;
+    right: -40%;
+    opacity: 0.5;
   }
 
   .railway__stop {
@@ -642,9 +807,28 @@
   }
 }
 
+@keyframes road-roll-down {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+@keyframes road-drive-down {
+  to { background-position: 50% 28px, 0 0; }
+}
+
 @media (max-width: 720px) {
   .hero {
     padding-top: var(--space-6);
+  }
+
+  .hero__tagline {
+    gap: 4px 8px;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+  }
+
+  .hero__tagline::before {
+    display: none;
   }
 
   .hero__br {
@@ -657,7 +841,7 @@
 
   .hero__search-field--style {
     border-left: none;
-    border-top: 2px dashed var(--line-strong);
+    border-top: 1px solid var(--line);
   }
 
   .hero__visual {
@@ -681,8 +865,18 @@
 
   .facts__item {
     border-left: none;
-    border-top: 2px dashed var(--line-strong);
+    border-top: 1px solid var(--line);
     padding: var(--space-4) 0 0;
+  }
+
+  .facts__inner {
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+  }
+
+  .hero__loop {
+    left: -10%;
+    width: 120%;
   }
 
   .featured__grid {

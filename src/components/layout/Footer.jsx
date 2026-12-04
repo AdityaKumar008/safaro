@@ -2,7 +2,7 @@
 // 01. IMPORTS
 // ============================================
 import { Link } from 'react-router-dom';
-import Logo from './Logo';
+import Logo, { LetterA } from './Logo';
 import { MailIcon, ArrowUpRightIcon } from '../icons';
 import './Footer.css';
 
@@ -27,6 +27,8 @@ const COLUMNS = [
   },
 ];
 
+const WORDMARK = ['S', 'A', 'F', 'A', 'R', 'O'];
+
 // ============================================
 // 03. COMPONENT
 // ============================================
@@ -36,7 +38,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <Logo size={36} />
+            <Logo size={56} tagline />
             <p className="footer__tagline">
               India&apos;s travel marketplace. Tell us the trip — verified agencies compete to plan it.
             </p>
@@ -61,14 +63,18 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Giant wordmark — poster style */}
+        {/* Giant wordmark in the logo's lettering — letters ripple on hover */}
         <div className="footer__wordmark" aria-hidden="true">
-          Safaro<span>.</span>
+          {WORDMARK.map((letter, i) => (
+            <span key={i} style={{ '--i': i }} className={letter === 'O' ? 'is-o' : undefined}>
+              {letter === 'A' ? <LetterA className="footer__a" /> : letter}
+            </span>
+          ))}
         </div>
 
         <div className="footer__bottom">
           <span>© 2026 Safaro · All rights reserved</span>
-          <span>From Ladakh to Andaman — made in India</span>
+          <span>Journeys. Connected. Limitless.</span>
         </div>
       </div>
     </footer>

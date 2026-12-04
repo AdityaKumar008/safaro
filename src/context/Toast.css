@@ -30,20 +30,20 @@
   text-align: left;
   box-shadow: var(--shadow-lg);
   animation: toast-in 260ms cubic-bezier(.2, .9, .3, 1.2);
-  border-left: 4px solid var(--sun);
+  border-left: 4px solid var(--brand);
 }
 
 .toast--success {
-  border-left-color: var(--teal-bright);
+  border-left-color: var(--brand-bright);
 }
 
 .toast svg {
   flex-shrink: 0;
-  color: var(--sun);
+  color: var(--brand);
 }
 
 .toast--success svg {
-  color: var(--teal-bright);
+  color: var(--brand-bright);
 }
 
 @keyframes toast-in {

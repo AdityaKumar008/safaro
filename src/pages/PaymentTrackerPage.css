@@ -12,7 +12,7 @@
 }
 
 .pay__back:hover {
-  color: var(--coral-text);
+  color: var(--brand-text);
 }
 
 .pay__layout {
@@ -52,7 +52,7 @@
   gap: var(--space-5);
   padding: var(--space-5);
   border-radius: var(--radius-lg);
-  background: var(--teal-soft);
+  background: var(--ocean-soft);
   animation: modal-pop 420ms cubic-bezier(.2, .9, .3, 1.25);
 }
 
@@ -83,22 +83,22 @@
   gap: 6px;
   padding: var(--space-5);
   background: var(--card-raised);
-  border: 1.5px solid var(--ink);
-  border-radius: var(--radius-lg);
-  box-shadow: 8px 8px 0 var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
 }
 
 [data-theme="dark"] .pay__share {
   border-color: var(--line-strong);
-  box-shadow: 8px 8px 0 var(--coral);
+  box-shadow: var(--shadow-lg);
 }
 
 .pay__share-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.66rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--coral-text);
+  color: var(--brand-text);
 }
 
 .pay__share-value {
@@ -133,7 +133,7 @@
 
 .pay__agency > svg {
   flex-shrink: 0;
-  color: var(--teal);
+  color: var(--ocean);
   margin-top: 2px;
 }
 
@@ -152,7 +152,7 @@
   margin-top: 4px;
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--coral-text);
+  color: var(--brand-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

@@ -31,13 +31,13 @@
 }
 
 .quote--best {
-  border-color: var(--coral);
+  border-color: var(--brand);
 }
 
 .quote--selected {
   --lift: -4px;
-  border-color: var(--teal);
-  box-shadow: 0 0 0 4px var(--teal-soft), var(--shadow-lg);
+  border-color: var(--ocean);
+  box-shadow: 0 0 0 4px var(--ocean-soft), var(--shadow-lg);
 }
 
 /* Diagonal-cut ribbon */
@@ -46,9 +46,9 @@
   top: -12px;
   left: var(--space-5);
   padding: 6px 12px;
-  background: var(--coral);
-  color: var(--on-coral);
-  font-family: var(--font-mono);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-family: var(--font-label);
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -93,7 +93,7 @@
 }
 
 .quote__verified {
-  color: var(--teal);
+  color: var(--ocean);
   font-weight: 600;
 }
 
@@ -104,15 +104,15 @@
   padding: 5px 9px;
   border-radius: var(--radius-full);
   background: var(--paper-deep);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-weight: 600;
   font-size: 0.8rem;
   flex-shrink: 0;
 }
 
 .quote__rating svg {
-  fill: var(--sun);
-  stroke: var(--sun);
+  fill: var(--star);
+  stroke: var(--star);
 }
 
 /* ============================================
@@ -125,7 +125,7 @@
 }
 
 .quote__price-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.64rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -139,7 +139,7 @@
 }
 
 .quote--best .quote__price-value {
-  color: var(--coral-text);
+  color: var(--brand-text);
 }
 
 .quote__price-sub {
@@ -169,7 +169,7 @@
 }
 
 .quote__inclusions svg {
-  color: var(--teal);
+  color: var(--ocean);
   flex-shrink: 0;
 }
 
@@ -185,7 +185,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.7rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;

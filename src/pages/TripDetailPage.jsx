@@ -113,7 +113,7 @@ function TripDetail({ pkg }) {
               <Badge key={tag} variant="neutral" size="sm">{tag}</Badge>
             ))}
             {pkg.groupTypes.map((g) => (
-              <Badge key={g} variant="teal" size="sm">Good for {g.toLowerCase()}</Badge>
+              <Badge key={g} variant="ocean" size="sm">Good for {g.toLowerCase()}</Badge>
             ))}
           </div>
 
@@ -159,7 +159,7 @@ function TripDetail({ pkg }) {
           </section>
 
           <section className="trip__section trip__agency" data-reveal>
-            <Stamp size={96} tone="teal" text="VERIFIED • AADHAAR • PAN • GSTIN • " spin={false}>
+            <Stamp size={96} tone="ocean" text="VERIFIED • AADHAAR • PAN • GSTIN • " spin={false}>
               <ShieldCheckIcon size={24} />
             </Stamp>
             <div>

@@ -8,7 +8,7 @@ import './Badge.css';
 // ============================================
 export default function Badge({
   children,
-  variant = 'neutral', // neutral | ink | primary | accent | teal | success | warning | danger
+  variant = 'neutral', // neutral | ink | primary | accent | ocean | success | warning | danger
   icon = null,
   size = 'md', // sm | md
   className = '', // previously ignored — positioning classes never applied

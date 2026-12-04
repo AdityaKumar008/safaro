@@ -74,7 +74,7 @@ export default function PaymentTrackerPage() {
 
             {allPaid && (
               <div className="pay__confirmed">
-                <Stamp size={92} tone="teal" text="CONFIRMED • FULLY FUNDED • " spin={false}>
+                <Stamp size={92} tone="ocean" text="CONFIRMED • FULLY FUNDED • " spin={false}>
                   <CheckCircleIcon size={24} />
                 </Stamp>
                 <div>

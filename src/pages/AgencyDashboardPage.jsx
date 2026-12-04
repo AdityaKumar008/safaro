@@ -100,7 +100,7 @@ export default function AgencyDashboardPage() {
         {/* Header */}
         <header className="dash__header" data-reveal>
           <div>
-            <span className="eyebrow eyebrow--coral">Agency dashboard · demo</span>
+            <span className="eyebrow eyebrow--brand">Agency dashboard · demo</span>
             <h1 className="page-title">
               Namaste, <span className="accent-italic">{agencyName}</span>
             </h1>

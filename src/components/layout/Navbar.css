@@ -5,7 +5,7 @@
   position: sticky;
   top: 0;
   z-index: 60;
-  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
   backdrop-filter: blur(10px) saturate(1.2);
   -webkit-backdrop-filter: blur(10px) saturate(1.2);
   border-bottom: 1px solid var(--line);
@@ -54,17 +54,25 @@
   color: var(--ink);
 }
 
-/* Little coral "ticket punch" dot under the active link */
-.navbar__link--active::after {
+/* A short navy → teal "route" under the link: grows on hover,
+   stays under the active page */
+.navbar__link::after {
   content: '';
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--coral);
-  transform: translateX(-50%);
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--grad-brand);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 350ms var(--ease);
+}
+
+.navbar__link:hover::after,
+.navbar__link--active::after {
+  transform: scaleX(1);
 }
 
 /* ============================================
@@ -144,11 +152,11 @@
 }
 
 .navbar__user-role {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.6rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--coral-text);
+  color: var(--brand-text);
 }
 
 @keyframes pill-in {
@@ -204,7 +212,7 @@
   }
 
   .navbar__mobile-links .navbar__link--active {
-    color: var(--coral-text);
+    color: var(--brand-text);
   }
 
   .navbar__mobile-links .navbar__link--active::after {
@@ -212,7 +220,7 @@
   }
 
   .navbar__mobile-num {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.72rem;
     color: var(--ink-muted);
   }

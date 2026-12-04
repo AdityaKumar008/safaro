@@ -33,7 +33,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0A1A1D' : '#F8F4ED');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#061226' : '#C5F3FF');
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
     } catch {

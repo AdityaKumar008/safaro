@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-4);
-  background: rgba(6, 22, 25, 0.55);
+  background: rgba(5, 16, 38, 0.55);
   backdrop-filter: blur(4px);
   animation: modal-fade 200ms var(--ease);
 }
@@ -24,15 +24,15 @@
   max-height: calc(100vh - 32px);
   overflow-y: auto;
   background: var(--card-raised);
-  border: 1.5px solid var(--ink);
-  border-radius: var(--radius-lg);
-  box-shadow: 8px 8px 0 var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
   animation: modal-pop 320ms cubic-bezier(.2, .9, .3, 1.25);
 }
 
 [data-theme="dark"] .modal__panel {
   border-color: var(--line-strong);
-  box-shadow: 8px 8px 0 var(--coral);
+  box-shadow: var(--shadow-lg);
 }
 
 @keyframes modal-fade {

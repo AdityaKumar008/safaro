@@ -32,6 +32,15 @@ export function CompassIcon(props) {
   );
 }
 
+// Solid aeroplane pointing right — the plane from the Safaro logo
+export function PlaneIcon(props) {
+  return (
+    <Icon {...props} fill="currentColor" stroke="none">
+      <path d="M21.5 12c0-.8-.7-1.4-1.5-1.4h-5.2L10.2 3.5H8.4l2.3 7.1H6.1L4.4 8.4H3l1 3.6-1 3.6h1.4l1.7-2.2h4.6l-2.3 7.1h1.8l4.6-7.1H20c.8 0 1.5-.6 1.5-1.4z" />
+    </Icon>
+  );
+}
+
 export function MountainIcon(props) {
   return (
     <Icon {...props}>

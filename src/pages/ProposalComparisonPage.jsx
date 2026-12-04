@@ -38,7 +38,7 @@ export default function ProposalComparisonPage() {
       <div className="container">
         {/* Header */}
         <header className="compare__header" data-reveal>
-          <span className="eyebrow eyebrow--coral">{activeGroupRequest.id.toUpperCase()} · Compare proposals</span>
+          <span className="eyebrow eyebrow--brand">{activeGroupRequest.id.toUpperCase()} · Compare proposals</span>
           <h1 className="page-title">
             {proposals.length} agencies want <span className="accent-italic">your trip.</span>
           </h1>

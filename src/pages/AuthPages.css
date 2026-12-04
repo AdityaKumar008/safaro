@@ -13,7 +13,7 @@
 .auth__poster {
   position: relative;
   overflow: hidden;
-  background: #0F2A2E;
+  background: #0C2753;
 }
 
 .auth__poster-img {
@@ -29,12 +29,13 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(15, 42, 46, 0.1) 0%, rgba(15, 42, 46, 0.25) 40%, rgba(15, 42, 46, 0.88) 100%),
-    linear-gradient(90deg, rgba(232, 90, 46, 0.25), transparent 60%);
+    linear-gradient(180deg, rgba(12, 39, 83, 0.1) 0%, rgba(12, 39, 83, 0.25) 40%, rgba(12, 39, 83, 0.88) 100%),
+    linear-gradient(90deg, rgba(8, 129, 137, 0.25), transparent 60%);
 }
 
 .auth__poster-content {
   position: absolute;
+  z-index: 2;
   left: 0;
   right: 0;
   bottom: 0;
@@ -48,14 +49,24 @@
   max-width: 460px;
   font-size: clamp(2.8rem, 4.6vw, 4.4rem);
   line-height: 0.95;
-  color: #F2F7F5;
+  color: #EAF8FF;
 }
 
 .auth__poster-title .accent-italic {
-  color: var(--sun);
-  background: linear-gradient(100deg, #FF9A6B 0%, #F7BE55 100%);
+  color: #C5F3FF;
+  background: linear-gradient(100deg, #C5F3FF 0%, #5FD8D8 100%);
   -webkit-background-clip: text;
   background-clip: text;
+}
+
+/* The logo's loop flies across the top of the poster */
+.auth__poster-loop {
+  position: absolute;
+  top: 6%;
+  left: -12%;
+  width: 90%;
+  z-index: 1;
+  opacity: 0.85;
 }
 
 /* ============================================
@@ -67,8 +78,8 @@
   display: grid;
   grid-template-columns: 1fr 130px;
   max-width: 460px;
-  background: #FFFDF9;
-  color: #0F2A2E;
+  background: #FFFFFF;
+  color: #0C2753;
   border-radius: 16px;
   box-shadow: 0 24px 40px -16px rgba(0, 0, 0, 0.55);
   transform: rotate(-2deg);
@@ -101,12 +112,12 @@
 }
 
 .bpass__row--head {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #E85A2E;
+  color: #088189;
 }
 
 .bpass__field {
@@ -116,15 +127,15 @@
 }
 
 .bpass small {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.56rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #6A8285;
+  color: #56708F;
 }
 
 .bpass strong {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -133,8 +144,8 @@
 
 .bpass__name {
   font-family: var(--font-display) !important;
-  font-size: 1.7rem !important;
-  font-weight: 400 !important;
+  font-size: 1.55rem !important;
+  font-weight: 500 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
   line-height: 1.1;
@@ -145,7 +156,7 @@
 
 .bpass__plane {
   font-size: 1.1rem;
-  color: #E85A2E;
+  color: #088189;
   padding-bottom: 2px;
 }
 
@@ -154,7 +165,7 @@
   flex-direction: column;
   gap: 4px;
   padding: 18px 16px;
-  border-left: 2px dashed rgba(15, 42, 46, 0.25);
+  border-left: 2px dashed rgba(12, 39, 83, 0.25);
 }
 
 .bpass__barcode {
@@ -162,9 +173,9 @@
   min-height: 46px;
   margin-top: 10px;
   background: repeating-linear-gradient(90deg,
-    #0F2A2E 0 2px, transparent 2px 4px,
-    #0F2A2E 4px 5px, transparent 5px 8px,
-    #0F2A2E 8px 11px, transparent 11px 12px);
+    #0C2753 0 2px, transparent 2px 4px,
+    #0C2753 4px 5px, transparent 5px 8px,
+    #0C2753 8px 11px, transparent 11px 12px);
 }
 
 /* ============================================
@@ -290,7 +301,7 @@
 
 .auth__switch a {
   font-weight: 700;
-  color: var(--coral-text);
+  color: var(--brand-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -329,9 +340,9 @@
   margin-left: 8px;
   padding: 3px 8px;
   border-radius: var(--radius-xs);
-  background: var(--sun);
-  color: #0F2A2E;
-  font-family: var(--font-mono);
+  background: var(--sky);
+  color: #0C2753;
+  font-family: var(--font-label);
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -340,7 +351,7 @@
 }
 
 .auth-done__demo {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.66rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
